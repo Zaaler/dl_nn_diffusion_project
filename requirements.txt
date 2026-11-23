@@ -1,0 +1,9 @@
+# Core: tensors, the noise-prediction network, training
+torch>=2.9
+
+# Numerics and plotting for analytical checks and results.py figures
+numpy>=2.0
+matplotlib>=3.8
+
+# Sample-based distribution metrics in results.py (e.g. Wasserstein/energy distance)
+scipy>=1.11
