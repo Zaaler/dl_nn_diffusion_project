@@ -1,0 +1,5 @@
+run                loss  SDE near  ODE near  SDE std  ODE std  min share   stray
+n_components=4   0.4188     98.3%     98.1%    0.207    0.208      0.242    2.0%
+n_components=8   0.5116     95.9%     95.5%    0.219    0.213      0.114    4.9%
+n_components=16  0.5497     98.9%     98.1%    0.219    0.223      0.057    1.4%
+n_components=32  0.5498     99.3%     98.7%    0.166    0.171      0.028    1.1%

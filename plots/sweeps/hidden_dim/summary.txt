@@ -1,0 +1,5 @@
+run               loss  SDE near  ODE near  SDE std  ODE std  min share   stray
+hidden_dim=32   0.5432     79.5%     77.5%    0.314    0.325      0.082   22.2%
+hidden_dim=64   0.5139     94.0%     92.5%    0.232    0.231      0.102    7.4%
+hidden_dim=128  0.5116     95.9%     95.5%    0.219    0.213      0.114    4.9%
+hidden_dim=256  0.5123     97.0%     96.6%    0.212    0.207      0.117    3.3%

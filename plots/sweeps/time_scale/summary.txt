@@ -1,0 +1,5 @@
+run              loss  SDE near  ODE near  SDE std  ODE std  min share   stray
+time_scale=2   0.5111     96.5%     95.0%    0.215    0.217      0.115    4.7%
+time_scale=4   0.5109     96.1%     95.1%    0.216    0.216      0.111    4.8%
+time_scale=16  0.5116     95.9%     95.5%    0.219    0.213      0.114    4.9%
+time_scale=64  0.5137     97.2%     95.6%    0.205    0.210      0.110    3.8%
