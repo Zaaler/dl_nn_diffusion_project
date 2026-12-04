@@ -24,15 +24,19 @@ What is measured (compare_run):
     4. Decode maps. Learned vs exact noise-to-blob map; the probability under
        N(0, I) that a start decodes to a different blob, and that it is a stray
        (ends far from every blob) in one map but not the other.
+    2b. Score error map. ||s_theta - s|| (learned minus analytical score) on the
+       same grid, one colour scale per t (the score error is the noise error
+       divided by sigma_t, so it is far larger at small t).
     5. Loss split. Over the training distribution t ~ U[t_min, T]: the floor (loss
        of eps*, the lowest any network can reach) and the excess E||eps_theta - eps*||^2.
 
 Outputs in plots/<run>/exact/:
     1_error_over_time.png, 2_error_map.png, 3_samples.png, 4_decode_maps.png,
-    comparison.pt (all metrics and curves). compare_runs also writes a table.
+    5_score_error_map.png, comparison.pt (all metrics and curves). compare_runs also writes a table.
 
     python compare_exact.py                        # default run list (RUNS)
     python compare_exact.py activation/relu_seed0  # only these runs
+    python compare_exact.py --score-map [runs...]  # only 5_score_error_map.png (fast)
 """
 
 import math
@@ -223,7 +227,34 @@ def sample_comparison(learned_s, exact_s, mixture, schedule, *, t_min, n_steps, 
 # One run, and a table over runs
 # ---------------------------------------------------------------------------
 
-def compare_run(run_name, save_dir="plots", map_grid=200, error_times=(0.01, 0.05, 0.2, 0.6)):
+ERROR_TIMES = (0.01, 0.05, 0.2, 0.6)
+
+
+def plot_score_error(learned_s, exact_s, mixture, schedule, save_path, times=ERROR_TIMES):
+    """Heat map of ||s_theta - s||, the learned minus the analytical score."""
+    smap = error_map(learned_s, exact_s, mixture, schedule, times)
+    plot_exact_error_map(smap, mixture[1], save_path=save_path, per_panel=True,
+                         label='||s_θ − s||', title='Learned vs analytical score')
+    return smap
+
+
+def score_map_run(run_name, save_dir="plots"):
+    """Only the score error map for a saved run (skips sampling and decode maps)."""
+    run_dir = os.path.join(save_dir, run_name)
+    r, model, mixture = load_run(run_dir)
+    cfg = r["config"]
+    schedule = {"beta_min": cfg["beta_min"], "beta_max": cfg["beta_max"], "t_max": cfg["t_max"],
+                "kind": cfg.get("noise_schedule", "linear")}
+    out_dir = os.path.join(run_dir, "exact")
+    os.makedirs(out_dir, exist_ok=True)
+    _, _, learned_s, exact_s = make_predictors(model, mixture, schedule)
+    path = os.path.join(out_dir, "5_score_error_map.png")
+    plot_score_error(learned_s, exact_s, mixture, schedule, path)
+    plt.close("all")
+    print(f"wrote {path}")
+
+
+def compare_run(run_name, save_dir="plots", map_grid=200, error_times=ERROR_TIMES):
     """All comparisons for save_dir/run_name; writes save_dir/run_name/exact/."""
     run_dir = os.path.join(save_dir, run_name)
     r, model, mixture = load_run(run_dir)
@@ -246,6 +277,8 @@ def compare_run(run_name, save_dir="plots", map_grid=200, error_times=(0.01, 0.0
 
     emap = error_map(learned_eps, exact_eps, mixture, schedule, error_times)
     plot_exact_error_map(emap, means, save_path=out("2_error_map.png"))
+    plot_score_error(learned_s, exact_s, mixture, schedule, out("5_score_error_map.png"),
+                     times=error_times)
 
     samples, data, smetrics = sample_comparison(
         learned_s, exact_s, mixture, schedule, t_min=cfg["t_min"],
@@ -360,8 +393,12 @@ if __name__ == "__main__":
     # python compare_exact.py          -> the RUNS list, table in plots/exact_comparison.txt
     # python compare_exact.py --all    -> every saved run, plots/exact_comparison_all.txt
     # python compare_exact.py a b ...  -> these runs, printed only
+    # python compare_exact.py --score-map [runs]  -> only 5_score_error_map.png (default: RUNS)
     args = sys.argv[1:]
-    if args == ["--all"]:
+    if args and args[0] == "--score-map":
+        for name in args[1:] or RUNS:
+            score_map_run(name)
+    elif args == ["--all"]:
         compare_runs(all_saved_runs(), save_path=os.path.join("plots", "exact_comparison_all.txt"))
     elif args:
         compare_runs(args)

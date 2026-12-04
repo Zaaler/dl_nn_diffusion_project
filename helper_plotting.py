@@ -836,13 +836,17 @@ def plot_exact_error_over_time(curves, save_path=None, show=False):
     return _finish(fig, save_path, show)
 
 
-def plot_exact_error_map(emap, means, save_path=None, show=False):
+def plot_exact_error_map(emap, means, save_path=None, show=False, per_panel=False,
+                         label='||ε_θ − ε*||',
+                         title='Learned vs exact noise prediction'):
     """
     Where in space the learned noise prediction is wrong.
     Colour: ||eps_theta(x, t) - eps*(x, t)|| on a grid. White contours: the true
     density p_t (levels at 10%, 1% and 0.1% of its peak), i.e. where training data
     at time t actually lies. Blob centres scaled by a_t are not drawn; + marks
     the clean centres.
+    per_panel: give each t its own colour scale and colorbar (needed for the score
+    error, which grows like 1/sigma_t as t -> 0, so one shared scale hides large t).
     """
     xs, err, dens = emap["xs"], emap["err"], emap["density"]
     lim = float(xs[-1])
@@ -850,8 +854,12 @@ def plot_exact_error_map(emap, means, save_path=None, show=False):
     vmax = float(torch.quantile(err.flatten(), 0.99))
     fig, axes = plt.subplots(1, n, figsize=(4.2 * n, 4.4), squeeze=False)
     for ax, t, e, d in zip(axes[0], emap["times"], err, dens):
+        if per_panel:
+            vmax = float(torch.quantile(e.flatten(), 0.99))
         im = ax.imshow(e.numpy(), origin='lower', extent=[-lim, lim, -lim, lim],
                        cmap='magma', vmin=0, vmax=vmax)
+        if per_panel:
+            fig.colorbar(im, ax=ax, shrink=0.8, label=label)
         peak = float(d.max())
         ax.contour(xs.numpy(), xs.numpy(), d.numpy(), levels=[1e-3 * peak, 1e-2 * peak, 1e-1 * peak],
                    colors='white', linewidths=0.7, alpha=0.8)
@@ -860,8 +868,9 @@ def plot_exact_error_map(emap, means, save_path=None, show=False):
         ax.set_xticks([])
         ax.set_yticks([])
         ax.set_title(f't = {t:g}')
-    fig.colorbar(im, ax=axes[0].tolist(), shrink=0.85, label='||ε_θ − ε*||')
-    fig.suptitle('Learned vs exact noise prediction  (white: p_t at 10%, 1%, 0.1% of peak)')
+    if not per_panel:
+        fig.colorbar(im, ax=axes[0].tolist(), shrink=0.85, label=label)
+    fig.suptitle(f'{title}  (white: p_t at 10%, 1%, 0.1% of peak)')
     return _finish(fig, save_path, show)
 
 
