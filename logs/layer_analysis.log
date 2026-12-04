@@ -1,0 +1,8 @@
+=== activation_30k/relu_seed0 ===
+  layer 1: dead units   1   mean active 0.42   median time-share 0.26   probe R^2 (log sigma) 0.998   ablation: sum at sigma<0.05 141.409, at sigma>=0.3 3.2261
+  layer 2: dead units  42   mean active 0.19   median time-share 0.10   probe R^2 (log sigma) 0.977   ablation: sum at sigma<0.05 276.850, at sigma>=0.3 6.7587
+  layer 3: dead units  21   mean active 0.26   median time-share 0.13   probe R^2 (log sigma) 0.911   ablation: sum at sigma<0.05 57.498, at sigma>=0.3 1.7800
+=== activation/relu_seed0 ===
+  layer 1: dead units   0   mean active 0.48   median time-share 0.29   probe R^2 (log sigma) 0.998   ablation: sum at sigma<0.05 202.927, at sigma>=0.3 3.9239
+  layer 2: dead units   6   mean active 0.31   median time-share 0.14   probe R^2 (log sigma) 0.982   ablation: sum at sigma<0.05 606.074, at sigma>=0.3 11.9342
+  layer 3: dead units  22   mean active 0.41   median time-share 0.19   probe R^2 (log sigma) 0.940   ablation: sum at sigma<0.05 54.946, at sigma>=0.3 1.5484

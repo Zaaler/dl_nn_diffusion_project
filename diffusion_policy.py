@@ -198,7 +198,7 @@ def eps_field_on_grid(eps_fn, times, lim=3.5, n_grid=15):
 # 2. Score: from predicted noise to grad log p_t
 # ---------------------------------------------------------------------------
 
-def eps_to_score(eps_pred, t, beta_min, beta_max, t_max):
+def eps_to_score(eps_pred, t, beta_min, beta_max, t_max, kind="linear"):
     """
     Convert predicted noise to a score estimate:
         grad_x log p_t(x) ~= -eps_theta(x, t) / sigma_t
@@ -218,14 +218,14 @@ def eps_to_score(eps_pred, t, beta_min, beta_max, t_max):
     Returns:
         score : (B, 2)
     """
-    return -eps_pred / sigma(t, beta_min, beta_max, t_max)
+    return -eps_pred / sigma(t, beta_min, beta_max, t_max, kind)
 
 
 # ---------------------------------------------------------------------------
 # 3. Training objective
 # ---------------------------------------------------------------------------
 
-def diffusion_loss(model, x0, beta_min, beta_max, t_max, t_min, generator=None):
+def diffusion_loss(model, x0, beta_min, beta_max, t_max, t_min, generator=None, kind="linear"):
     """
     Denoising objective (Ho et al. 2020 / Song et al. 2021, eps-parameterisation):
         t   ~ Uniform[t_min, T]          (sample_time)
@@ -247,7 +247,7 @@ def diffusion_loss(model, x0, beta_min, beta_max, t_max, t_min, generator=None):
         loss : scalar tensor
     """
     t = sample_time(x0.shape[0], t_min, t_max, generator=generator).to(x0.device)
-    xt, eps = forward_sample(x0, t, beta_min, beta_max, t_max, generator=generator)
+    xt, eps = forward_sample(x0, t, beta_min, beta_max, t_max, generator=generator, kind=kind)
     eps_pred = model(xt, t)
     return (eps_pred - eps).pow(2).sum(dim=1).mean()   # sum over x, y; mean over batch
 
@@ -256,8 +256,9 @@ def diffusion_loss(model, x0, beta_min, beta_max, t_max, t_min, generator=None):
 # 4. Training loop
 # ---------------------------------------------------------------------------
 
-def train(model, x0_data, *, beta_min, beta_max, t_max, t_min,
-          n_steps=10000, batch_size=512, lr=1e-3, log_every=500, device="cpu"):
+def train(model, x0_data, *, beta_min, beta_max, t_max, t_min, kind="linear",
+          n_steps=10000, batch_size=512, lr=1e-3, log_every=500, device="cpu",
+          callback=None, callback_every=0):
     """
     Minimise diffusion_loss over random minibatches of the clean data.
 
@@ -268,16 +269,29 @@ def train(model, x0_data, *, beta_min, beta_max, t_max, t_min,
     The loss is very noisy (each batch draws new t and eps), so a constant lr
     leaves the weights jittering around the optimum; decaying it lets them settle.
 
+    callback(step, model): if given, called after every callback_every steps
+    (and at step 0, before training) under torch.no_grad, e.g. to evaluate
+    checkpoints. Its return values are collected.
+
     Returns:
         losses : list[float], one per step (for a loss-curve plot)
+        and, only if callback is given, also the list of (step, callback result)
     """
     model.to(device).train()
     x0_data = x0_data.to(device)
     optimizer = torch.optim.Adam(model.parameters(), lr=lr)
     scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=n_steps)
-    schedule = dict(beta_min=beta_min, beta_max=beta_max, t_max=t_max, t_min=t_min)
+    schedule = dict(beta_min=beta_min, beta_max=beta_max, t_max=t_max, t_min=t_min, kind=kind)
 
-    losses = []
+    def checkpoint(step):
+        with torch.no_grad():
+            model.eval()
+            history.append((step, callback(step, model)))
+            model.train()
+
+    losses, history = [], []
+    if callback is not None:
+        checkpoint(0)
     for step in range(1, n_steps + 1):
         idx = torch.randint(0, x0_data.shape[0], (batch_size,), device=device)
         loss = diffusion_loss(model, x0_data[idx], **schedule)
@@ -292,9 +306,11 @@ def train(model, x0_data, *, beta_min, beta_max, t_max, t_min,
             recent = sum(losses[-log_every:]) / log_every
             print(f"step {step:>6}/{n_steps}  loss (mean of last {log_every}) {recent:.4f}"
                   f"  lr {scheduler.get_last_lr()[0]:.2e}")
+        if callback is not None and callback_every and step % callback_every == 0:
+            checkpoint(step)
 
     model.eval()
-    return losses
+    return (losses, history) if callback is not None else losses
 
 
 # ---------------------------------------------------------------------------
@@ -304,7 +320,7 @@ def train(model, x0_data, *, beta_min, beta_max, t_max, t_min,
 #    but any other score with the same signature plugs in unchanged.
 # ---------------------------------------------------------------------------
 
-def reverse_sde_sample(score_fn, n_samples, *, beta_min, beta_max, t_max, t_min,
+def reverse_sde_sample(score_fn, n_samples, *, beta_min, beta_max, t_max, t_min, kind="linear",
                        n_steps=1000, generator=None, return_path=False, x_T=None):
     """
     Euler-Maruyama on the reverse-time VP SDE (Anderson 1982; Song et al. 2021):
@@ -326,11 +342,12 @@ def reverse_sde_sample(score_fn, n_samples, *, beta_min, beta_max, t_max, t_min,
     return _reverse_integrate(score_fn, n_samples, stochastic=True,
                               beta_min=beta_min, beta_max=beta_max, t_max=t_max,
                               t_min=t_min, n_steps=n_steps, generator=generator,
-                              return_path=return_path, x_T=x_T)
+                              return_path=return_path, x_T=x_T, kind=kind)
 
 
 def probability_flow_sample(score_fn, n_samples, *, beta_min, beta_max, t_max, t_min,
-                            n_steps=1000, generator=None, return_path=False, x_T=None):
+                            kind="linear", n_steps=1000, generator=None, return_path=False,
+                            x_T=None):
     """
     Deterministic alternative: Euler on the probability-flow ODE, which has the
     same marginals p_t as the SDE but no noise term:
@@ -352,11 +369,11 @@ def probability_flow_sample(score_fn, n_samples, *, beta_min, beta_max, t_max, t
     return _reverse_integrate(score_fn, n_samples, stochastic=False,
                               beta_min=beta_min, beta_max=beta_max, t_max=t_max,
                               t_min=t_min, n_steps=n_steps, generator=generator,
-                              return_path=return_path, x_T=x_T)
+                              return_path=return_path, x_T=x_T, kind=kind)
 
 
 def _reverse_integrate(score_fn, n_samples, *, stochastic, beta_min, beta_max, t_max,
-                       t_min, n_steps, generator, return_path, x_T=None):
+                       t_min, n_steps, generator, return_path, x_T=None, kind="linear"):
     """
     Shared loop for both samplers: start at x_T ~ N(0, I) and step t from T to t_min.
 
@@ -374,7 +391,7 @@ def _reverse_integrate(score_fn, n_samples, *, stochastic, beta_min, beta_max, t
 
     for i in range(n_steps):
         t = torch.full((n_samples, 1), float(times[i]))
-        b = beta(t, beta_min, beta_max, t_max)
+        b = beta(t, beta_min, beta_max, t_max, kind)
         score = score_fn(x, t)
         if stochastic:
             x = x + (0.5 * b * x + b * score) * h
@@ -390,7 +407,7 @@ def _reverse_integrate(score_fn, n_samples, *, stochastic, beta_min, beta_max, t
 
 @torch.no_grad()
 def decode_map(score_fn, means, component_std, *, beta_min, beta_max, t_max, t_min,
-               n_steps=1000, lim=3.5, n_grid=200, n_std=3.0):
+               kind="linear", n_steps=1000, lim=3.5, n_grid=200, n_std=3.0):
     """
     Which blob does each point of noise space decode to?
 
@@ -418,7 +435,7 @@ def decode_map(score_fn, means, component_std, *, beta_min, beta_max, t_max, t_m
     start = torch.stack([gx.flatten(), gy.flatten()], dim=1)
     end, _, _ = probability_flow_sample(score_fn, start.shape[0], x_T=start, n_steps=n_steps,
                                         beta_min=beta_min, beta_max=beta_max,
-                                        t_max=t_max, t_min=t_min)
+                                        t_max=t_max, t_min=t_min, kind=kind)
     dist = torch.cdist(end, means)
     label = dist.argmin(dim=1)
     label[dist.min(dim=1).values > n_std * component_std] = -1
@@ -492,6 +509,7 @@ DEFAULT_CONFIG = {
     "beta_min": 0.1,
     "beta_max": 20.0,
     "t_min": 1e-3,
+    "noise_schedule": "linear",  # "linear", "constant", "late" (distributions.SCHEDULE_KINDS)
 
     # ---- Network ----
     "hidden_dim": 128,
@@ -557,7 +575,8 @@ def run_experiment(run_name, *, save_dir="plots", show=False, device=None, **ove
     def out(filename):
         return os.path.join(out_dir, filename)
 
-    schedule = {"beta_min": cfg["beta_min"], "beta_max": cfg["beta_max"], "t_max": cfg["t_max"]}
+    schedule = {"beta_min": cfg["beta_min"], "beta_max": cfg["beta_max"], "t_max": cfg["t_max"],
+                "kind": cfg["noise_schedule"]}
     torch.manual_seed(cfg["seed"])
     print(f"=== {run_name} ===  (device {device}, output {out_dir})")
 

@@ -7,6 +7,8 @@ Inputs from distributions.py:
     x: (B, 2) evaluation points, or (2,) for one point.
     t: one forward time, or (B, 1) for a time for each point.
     beta_min, beta_max, t_max: the forward noise schedule parameters.
+    kind: the schedule shape, "linear" (default), "constant" or "late"
+        (see distributions.SCHEDULE_KINDS).
 """
 
 import math
@@ -14,7 +16,7 @@ import torch
 from distributions import a, sigma
 
 
-def _component_values(x, t, weights, means, covs, beta_min, beta_max, t_max):
+def _component_values(x, t, weights, means, covs, beta_min, beta_max, t_max, kind="linear"):
     x = torch.as_tensor(x)
     if not x.is_floating_point():
         x = x.float()
@@ -25,8 +27,8 @@ def _component_values(x, t, weights, means, covs, beta_min, beta_max, t_max):
     covs = torch.as_tensor(covs, dtype=x.dtype, device=x.device)
     I = torch.eye(2, dtype=x.dtype, device=x.device)
 
-    a_t = a(t, beta_min, beta_max, t_max)
-    sigma_t = sigma(t, beta_min, beta_max, t_max)
+    a_t = a(t, beta_min, beta_max, t_max, kind)
+    sigma_t = sigma(t, beta_min, beta_max, t_max, kind)
     log_densities = []
     component_scores = []
 
@@ -51,10 +53,10 @@ def _component_values(x, t, weights, means, covs, beta_min, beta_max, t_max):
     return torch.stack(log_densities), torch.stack(component_scores)
 
 
-def marginal_pdf(x, t, weights, means, covs, *, beta_min, beta_max, t_max):
+def marginal_pdf(x, t, weights, means, covs, *, beta_min, beta_max, t_max, kind="linear"):
     """Return p_{X_t}(x), with one density value for each point."""
     log_densities, _ = _component_values(
-        x, t, weights, means, covs, beta_min, beta_max, t_max
+        x, t, weights, means, covs, beta_min, beta_max, t_max, kind
     )
     density = torch.exp(log_densities).sum(dim=0)  # (B,)
     if torch.as_tensor(x).ndim == 1:
@@ -62,10 +64,10 @@ def marginal_pdf(x, t, weights, means, covs, *, beta_min, beta_max, t_max):
     return density
 
 
-def exact_score(x, t, weights, means, covs, *, beta_min, beta_max, t_max):
+def exact_score(x, t, weights, means, covs, *, beta_min, beta_max, t_max, kind="linear"):
     """Return the mixture score, with the same shape as x."""
     log_densities, component_scores = _component_values(
-        x, t, weights, means, covs, beta_min, beta_max, t_max
+        x, t, weights, means, covs, beta_min, beta_max, t_max, kind
     )
 
     # A common scaling cancels in the normalized weights and avoids underflow.

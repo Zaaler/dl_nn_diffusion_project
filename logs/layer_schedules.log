@@ -1,0 +1,36 @@
+=== linear seed 0 ===
+  layer 1: dead units   1   mean active 0.42   median time-share 0.18   probe R^2 (log sigma) 0.997   ablation damage: sigma<0.05 132.010, 0.05-0.3 26.415, >=0.3 4.7035
+  layer 2: dead units  43   mean active 0.19   median time-share 0.08   probe R^2 (log sigma) 0.974   ablation damage: sigma<0.05 259.142, 0.05-0.3 79.980, >=0.3 11.9474
+  layer 3: dead units  21   mean active 0.28   median time-share 0.13   probe R^2 (log sigma) 0.893   ablation damage: sigma<0.05 53.535, 0.05-0.3 10.998, >=0.3 2.2767
+=== linear seed 1 ===
+  layer 1: dead units   1   mean active 0.39   median time-share 0.18   probe R^2 (log sigma) 0.998   ablation damage: sigma<0.05 111.602, 0.05-0.3 20.754, >=0.3 3.5486
+  layer 2: dead units  25   mean active 0.22   median time-share 0.12   probe R^2 (log sigma) 0.988   ablation damage: sigma<0.05 314.305, 0.05-0.3 52.834, >=0.3 8.5647
+  layer 3: dead units  21   mean active 0.27   median time-share 0.13   probe R^2 (log sigma) 0.959   ablation damage: sigma<0.05 185.910, 0.05-0.3 21.471, >=0.3 3.3366
+=== linear seed 2 ===
+  layer 1: dead units   2   mean active 0.43   median time-share 0.17   probe R^2 (log sigma) 0.998   ablation damage: sigma<0.05 173.987, 0.05-0.3 21.451, >=0.3 4.0742
+  layer 2: dead units  30   mean active 0.24   median time-share 0.11   probe R^2 (log sigma) 0.980   ablation damage: sigma<0.05 392.061, 0.05-0.3 33.250, >=0.3 5.2841
+  layer 3: dead units  17   mean active 0.26   median time-share 0.08   probe R^2 (log sigma) 0.954   ablation damage: sigma<0.05 365.895, 0.05-0.3 29.247, >=0.3 4.2115
+=== constant seed 0 ===
+  layer 1: dead units   0   mean active 0.45   median time-share 0.09   probe R^2 (log sigma) 0.928   ablation damage: sigma<0.05 387.557, 0.05-0.3 25.554, >=0.3 4.0472
+  layer 2: dead units  32   mean active 0.23   median time-share 0.05   probe R^2 (log sigma) 0.896   ablation damage: sigma<0.05 1447.132, 0.05-0.3 82.209, >=0.3 11.3359
+  layer 3: dead units  20   mean active 0.47   median time-share 0.10   probe R^2 (log sigma) 0.858   ablation damage: sigma<0.05 103.385, 0.05-0.3 9.259, >=0.3 1.7638
+=== constant seed 1 ===
+  layer 1: dead units   0   mean active 0.42   median time-share 0.09   probe R^2 (log sigma) 0.914   ablation damage: sigma<0.05 201.664, 0.05-0.3 15.706, >=0.3 2.8898
+  layer 2: dead units  20   mean active 0.29   median time-share 0.06   probe R^2 (log sigma) 0.903   ablation damage: sigma<0.05 1987.721, 0.05-0.3 100.976, >=0.3 12.6705
+  layer 3: dead units  23   mean active 0.44   median time-share 0.09   probe R^2 (log sigma) 0.874   ablation damage: sigma<0.05 96.619, 0.05-0.3 8.283, >=0.3 1.4373
+=== constant seed 2 ===
+  layer 1: dead units   0   mean active 0.43   median time-share 0.08   probe R^2 (log sigma) 0.926   ablation damage: sigma<0.05 278.416, 0.05-0.3 18.826, >=0.3 3.3295
+  layer 2: dead units  30   mean active 0.24   median time-share 0.05   probe R^2 (log sigma) 0.906   ablation damage: sigma<0.05 1063.850, 0.05-0.3 66.060, >=0.3 9.8153
+  layer 3: dead units  17   mean active 0.45   median time-share 0.11   probe R^2 (log sigma) 0.846   ablation damage: sigma<0.05 40.001, 0.05-0.3 5.053, >=0.3 1.0823
+=== late seed 0 ===
+  layer 1: dead units   1   mean active 0.47   median time-share 0.20   probe R^2 (log sigma) 0.999   ablation damage: sigma<0.05 133.325, 0.05-0.3 22.686, >=0.3 5.1142
+  layer 2: dead units  19   mean active 0.24   median time-share 0.07   probe R^2 (log sigma) 0.973   ablation damage: sigma<0.05 240.076, 0.05-0.3 31.419, >=0.3 5.4004
+  layer 3: dead units  23   mean active 0.24   median time-share 0.08   probe R^2 (log sigma) 0.882   ablation damage: sigma<0.05 209.669, 0.05-0.3 28.450, >=0.3 4.3095
+=== late seed 1 ===
+  layer 1: dead units   0   mean active 0.43   median time-share 0.22   probe R^2 (log sigma) 0.999   ablation damage: sigma<0.05 168.033, 0.05-0.3 21.442, >=0.3 4.5988
+  layer 2: dead units  20   mean active 0.22   median time-share 0.10   probe R^2 (log sigma) 0.965   ablation damage: sigma<0.05 266.167, 0.05-0.3 43.653, >=0.3 6.5614
+  layer 3: dead units  22   mean active 0.29   median time-share 0.08   probe R^2 (log sigma) 0.868   ablation damage: sigma<0.05 243.502, 0.05-0.3 36.300, >=0.3 5.2817
+=== late seed 2 ===
+  layer 1: dead units   0   mean active 0.43   median time-share 0.22   probe R^2 (log sigma) 0.998   ablation damage: sigma<0.05 110.659, 0.05-0.3 21.550, >=0.3 4.4696
+  layer 2: dead units  25   mean active 0.22   median time-share 0.12   probe R^2 (log sigma) 0.956   ablation damage: sigma<0.05 239.735, 0.05-0.3 28.330, >=0.3 4.8425
+  layer 3: dead units  17   mean active 0.26   median time-share 0.07   probe R^2 (log sigma) 0.822   ablation damage: sigma<0.05 242.828, 0.05-0.3 37.689, >=0.3 5.0572

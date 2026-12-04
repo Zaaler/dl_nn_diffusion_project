@@ -1,0 +1,505 @@
+=== activation/relu_seed0 ===
+  training loss 0.5116   floor 0.5080   excess E||eps_theta - eps*||^2 0.00312
+  data         near blob  98.9%   blob std 0.201   mean log p0 -1.713
+  sde_learned  near blob  95.9%   blob std 0.219   mean log p0 -1.896
+  sde_exact    near blob  98.8%   blob std 0.203   mean log p0 -1.733
+  ode_learned  near blob  95.5%   blob std 0.213   mean log p0 -1.830
+  ode_exact    near blob  98.7%   blob std 0.200   mean log p0 -1.702
+  sde learned vs exact twin: median dist 0.013   other blob 2.7%
+  ode learned vs exact twin: median dist 0.019   other blob 2.0%
+  decode map: stray learned 4.9% / exact 1.3%   other blob 0.5%   stray in one map only 4.3%
+=== activation/relu_seed1 ===
+  training loss 0.5100   floor 0.5080   excess E||eps_theta - eps*||^2 0.00295
+  data         near blob  98.7%   blob std 0.201   mean log p0 -1.705
+  sde_learned  near blob  96.8%   blob std 0.211   mean log p0 -1.812
+  sde_exact    near blob  98.8%   blob std 0.200   mean log p0 -1.703
+  ode_learned  near blob  95.4%   blob std 0.213   mean log p0 -1.835
+  ode_exact    near blob  98.9%   blob std 0.201   mean log p0 -1.706
+  sde learned vs exact twin: median dist 0.012   other blob 2.6%
+  ode learned vs exact twin: median dist 0.019   other blob 2.6%
+  decode map: stray learned 4.4% / exact 1.3%   other blob 0.9%   stray in one map only 4.0%
+=== activation/relu_seed2 ===
+  training loss 0.5110   floor 0.5080   excess E||eps_theta - eps*||^2 0.00310
+  data         near blob  98.8%   blob std 0.202   mean log p0 -1.717
+  sde_learned  near blob  96.3%   blob std 0.212   mean log p0 -1.831
+  sde_exact    near blob  98.9%   blob std 0.201   mean log p0 -1.708
+  ode_learned  near blob  95.0%   blob std 0.214   mean log p0 -1.847
+  ode_exact    near blob  98.8%   blob std 0.201   mean log p0 -1.705
+  sde learned vs exact twin: median dist 0.015   other blob 2.8%
+  ode learned vs exact twin: median dist 0.017   other blob 3.0%
+  decode map: stray learned 4.6% / exact 1.3%   other blob 1.3%   stray in one map only 4.1%
+=== activation/silu_seed0 ===
+  training loss 0.5190   floor 0.5080   excess E||eps_theta - eps*||^2 0.01047
+  data         near blob  98.9%   blob std 0.201   mean log p0 -1.713
+  sde_learned  near blob  92.6%   blob std 0.245   mean log p0 -2.222
+  sde_exact    near blob  98.8%   blob std 0.203   mean log p0 -1.733
+  ode_learned  near blob  92.5%   blob std 0.227   mean log p0 -2.010
+  ode_exact    near blob  98.7%   blob std 0.200   mean log p0 -1.702
+  sde learned vs exact twin: median dist 0.048   other blob 6.7%
+  ode learned vs exact twin: median dist 0.047   other blob 6.0%
+  decode map: stray learned 7.3% / exact 1.3%   other blob 2.7%   stray in one map only 7.2%
+=== activation/silu_seed1 ===
+  training loss 0.5138   floor 0.5080   excess E||eps_theta - eps*||^2 0.00659
+  data         near blob  98.7%   blob std 0.201   mean log p0 -1.705
+  sde_learned  near blob  94.2%   blob std 0.228   mean log p0 -1.997
+  sde_exact    near blob  98.8%   blob std 0.200   mean log p0 -1.703
+  ode_learned  near blob  94.5%   blob std 0.215   mean log p0 -1.860
+  ode_exact    near blob  98.9%   blob std 0.201   mean log p0 -1.706
+  sde learned vs exact twin: median dist 0.026   other blob 5.0%
+  ode learned vs exact twin: median dist 0.044   other blob 4.8%
+  decode map: stray learned 4.8% / exact 1.3%   other blob 2.8%   stray in one map only 4.9%
+=== activation/silu_seed2 ===
+  training loss 0.5158   floor 0.5080   excess E||eps_theta - eps*||^2 0.00779
+  data         near blob  98.8%   blob std 0.202   mean log p0 -1.717
+  sde_learned  near blob  94.9%   blob std 0.222   mean log p0 -1.939
+  sde_exact    near blob  98.9%   blob std 0.201   mean log p0 -1.708
+  ode_learned  near blob  94.2%   blob std 0.218   mean log p0 -1.893
+  ode_exact    near blob  98.8%   blob std 0.201   mean log p0 -1.705
+  sde learned vs exact twin: median dist 0.034   other blob 4.9%
+  ode learned vs exact twin: median dist 0.044   other blob 4.8%
+  decode map: stray learned 5.2% / exact 1.3%   other blob 2.2%   stray in one map only 5.3%
+=== activation_30k/relu_seed0 ===
+  training loss 0.5110   floor 0.5080   excess E||eps_theta - eps*||^2 0.00127
+  data         near blob  98.9%   blob std 0.201   mean log p0 -1.713
+  sde_learned  near blob  97.6%   blob std 0.209   mean log p0 -1.784
+  sde_exact    near blob  98.8%   blob std 0.203   mean log p0 -1.733
+  ode_learned  near blob  97.8%   blob std 0.201   mean log p0 -1.710
+  ode_exact    near blob  98.7%   blob std 0.200   mean log p0 -1.702
+  sde learned vs exact twin: median dist 0.009   other blob 1.5%
+  ode learned vs exact twin: median dist 0.015   other blob 2.2%
+  decode map: stray learned 2.5% / exact 1.3%   other blob 1.0%   stray in one map only 2.5%
+=== activation_30k/relu_seed1 ===
+  training loss 0.5090   floor 0.5080   excess E||eps_theta - eps*||^2 0.00102
+  data         near blob  98.7%   blob std 0.201   mean log p0 -1.705
+  sde_learned  near blob  98.0%   blob std 0.203   mean log p0 -1.730
+  sde_exact    near blob  98.8%   blob std 0.200   mean log p0 -1.703
+  ode_learned  near blob  97.8%   blob std 0.202   mean log p0 -1.724
+  ode_exact    near blob  98.9%   blob std 0.201   mean log p0 -1.706
+  sde learned vs exact twin: median dist 0.007   other blob 1.5%
+  ode learned vs exact twin: median dist 0.011   other blob 2.6%
+  decode map: stray learned 2.1% / exact 1.3%   other blob 1.3%   stray in one map only 2.2%
+=== activation_30k/relu_seed2 ===
+  training loss 0.5108   floor 0.5080   excess E||eps_theta - eps*||^2 0.00108
+  data         near blob  98.8%   blob std 0.202   mean log p0 -1.717
+  sde_learned  near blob  98.3%   blob std 0.202   mean log p0 -1.726
+  sde_exact    near blob  98.9%   blob std 0.201   mean log p0 -1.708
+  ode_learned  near blob  97.7%   blob std 0.202   mean log p0 -1.717
+  ode_exact    near blob  98.8%   blob std 0.201   mean log p0 -1.705
+  sde learned vs exact twin: median dist 0.008   other blob 1.8%
+  ode learned vs exact twin: median dist 0.013   other blob 2.7%
+  decode map: stray learned 2.1% / exact 1.3%   other blob 1.4%   stray in one map only 2.2%
+=== activation_30k/silu_seed0 ===
+  training loss 0.5113   floor 0.5080   excess E||eps_theta - eps*||^2 0.00156
+  data         near blob  98.9%   blob std 0.201   mean log p0 -1.713
+  sde_learned  near blob  97.2%   blob std 0.209   mean log p0 -1.793
+  sde_exact    near blob  98.8%   blob std 0.203   mean log p0 -1.733
+  ode_learned  near blob  96.1%   blob std 0.209   mean log p0 -1.789
+  ode_exact    near blob  98.7%   blob std 0.200   mean log p0 -1.702
+  sde learned vs exact twin: median dist 0.013   other blob 2.1%
+  ode learned vs exact twin: median dist 0.019   other blob 3.3%
+  decode map: stray learned 3.4% / exact 1.3%   other blob 1.5%   stray in one map only 3.2%
+=== activation_30k/silu_seed1 ===
+  training loss 0.5095   floor 0.5080   excess E||eps_theta - eps*||^2 0.00154
+  data         near blob  98.7%   blob std 0.201   mean log p0 -1.705
+  sde_learned  near blob  97.5%   blob std 0.206   mean log p0 -1.757
+  sde_exact    near blob  98.8%   blob std 0.200   mean log p0 -1.703
+  ode_learned  near blob  96.9%   blob std 0.204   mean log p0 -1.745
+  ode_exact    near blob  98.9%   blob std 0.201   mean log p0 -1.706
+  sde learned vs exact twin: median dist 0.012   other blob 2.0%
+  ode learned vs exact twin: median dist 0.019   other blob 3.2%
+  decode map: stray learned 3.0% / exact 1.3%   other blob 1.7%   stray in one map only 3.1%
+=== activation_30k/silu_seed2 ===
+  training loss 0.5114   floor 0.5080   excess E||eps_theta - eps*||^2 0.00181
+  data         near blob  98.8%   blob std 0.202   mean log p0 -1.717
+  sde_learned  near blob  97.4%   blob std 0.204   mean log p0 -1.738
+  sde_exact    near blob  98.9%   blob std 0.201   mean log p0 -1.708
+  ode_learned  near blob  96.5%   blob std 0.202   mean log p0 -1.722
+  ode_exact    near blob  98.8%   blob std 0.201   mean log p0 -1.705
+  sde learned vs exact twin: median dist 0.015   other blob 2.3%
+  ode learned vs exact twin: median dist 0.026   other blob 4.1%
+  decode map: stray learned 2.9% / exact 1.3%   other blob 2.4%   stray in one map only 3.2%
+=== sweeps/beta_max/beta_max=10 ===
+  training loss 0.7178   floor 0.7126   excess E||eps_theta - eps*||^2 0.00362
+  data         near blob  98.9%   blob std 0.201   mean log p0 -1.713
+  sde_learned  near blob  97.1%   blob std 0.210   mean log p0 -1.801
+  sde_exact    near blob  98.9%   blob std 0.202   mean log p0 -1.716
+  ode_learned  near blob  96.0%   blob std 0.209   mean log p0 -1.789
+  ode_exact    near blob  98.7%   blob std 0.200   mean log p0 -1.699
+  sde learned vs exact twin: median dist 0.012   other blob 2.4%
+  ode learned vs exact twin: median dist 0.014   other blob 1.7%
+  decode map: stray learned 3.8% / exact 1.3%   other blob 0.5%   stray in one map only 3.2%
+=== sweeps/beta_max/beta_max=2 ===
+  training loss 1.1482   floor 1.1391   excess E||eps_theta - eps*||^2 0.00616
+  data         near blob  98.9%   blob std 0.201   mean log p0 -1.713
+  sde_learned  near blob  98.0%   blob std 0.201   mean log p0 -1.706
+  sde_exact    near blob  98.9%   blob std 0.201   mean log p0 -1.713
+  ode_learned  near blob  96.7%   blob std 0.200   mean log p0 -1.761
+  ode_exact    near blob  98.5%   blob std 0.194   mean log p0 -1.709
+  sde learned vs exact twin: median dist 0.015   other blob 2.1%
+  ode learned vs exact twin: median dist 0.010   other blob 0.9%
+  decode map: stray learned 3.6% / exact 1.1%   other blob 0.1%   stray in one map only 2.9%
+=== sweeps/beta_max/beta_max=20 ===
+  training loss 0.5116   floor 0.5080   excess E||eps_theta - eps*||^2 0.00312
+  data         near blob  98.9%   blob std 0.201   mean log p0 -1.713
+  sde_learned  near blob  95.9%   blob std 0.219   mean log p0 -1.896
+  sde_exact    near blob  98.8%   blob std 0.203   mean log p0 -1.733
+  ode_learned  near blob  95.5%   blob std 0.213   mean log p0 -1.830
+  ode_exact    near blob  98.7%   blob std 0.200   mean log p0 -1.702
+  sde learned vs exact twin: median dist 0.013   other blob 2.7%
+  ode learned vs exact twin: median dist 0.019   other blob 2.0%
+  decode map: stray learned 4.9% / exact 1.3%   other blob 0.5%   stray in one map only 4.3%
+=== sweeps/beta_max/beta_max=5 ===
+  training loss 0.9611   floor 0.9524   excess E||eps_theta - eps*||^2 0.00459
+  data         near blob  98.9%   blob std 0.201   mean log p0 -1.713
+  sde_learned  near blob  97.3%   blob std 0.208   mean log p0 -1.786
+  sde_exact    near blob  98.9%   blob std 0.202   mean log p0 -1.719
+  ode_learned  near blob  96.4%   blob std 0.205   mean log p0 -1.759
+  ode_exact    near blob  98.8%   blob std 0.197   mean log p0 -1.677
+  sde learned vs exact twin: median dist 0.012   other blob 2.3%
+  ode learned vs exact twin: median dist 0.011   other blob 1.4%
+  decode map: stray learned 3.8% / exact 1.2%   other blob 0.2%   stray in one map only 3.2%
+=== sweeps/beta_max/beta_max=50 ===
+  training loss 0.3253   floor 0.3241   excess E||eps_theta - eps*||^2 0.00276
+  data         near blob  98.9%   blob std 0.201   mean log p0 -1.713
+  sde_learned  near blob  96.2%   blob std 0.219   mean log p0 -1.902
+  sde_exact    near blob  98.7%   blob std 0.203   mean log p0 -1.733
+  ode_learned  near blob  94.7%   blob std 0.217   mean log p0 -1.887
+  ode_exact    near blob  98.7%   blob std 0.200   mean log p0 -1.701
+  sde learned vs exact twin: median dist 0.016   other blob 2.9%
+  ode learned vs exact twin: median dist 0.035   other blob 5.2%
+  decode map: stray learned 5.4% / exact 1.3%   other blob 3.1%   stray in one map only 5.3%
+=== sweeps/component_std/component_std=0.05 ===
+  training loss 0.3977   floor 0.3925   excess E||eps_theta - eps*||^2 0.00374
+  data         near blob  98.9%   blob std 0.050   mean log p0 1.059
+  sde_learned  near blob  95.7%   blob std 0.063   mean log p0 0.482
+  sde_exact    near blob  98.6%   blob std 0.051   mean log p0 1.035
+  ode_learned  near blob  93.3%   blob std 0.077   mean log p0 -0.330
+  ode_exact    near blob  98.6%   blob std 0.051   mean log p0 1.045
+  sde learned vs exact twin: median dist 0.008   other blob 2.4%
+  ode learned vs exact twin: median dist 0.006   other blob 3.2%
+  decode map: stray learned 6.2% / exact 1.4%   other blob 1.1%   stray in one map only 5.6%
+=== sweeps/component_std/component_std=0.1 ===
+  training loss 0.4394   floor 0.4352   excess E||eps_theta - eps*||^2 0.00350
+  data         near blob  98.9%   blob std 0.101   mean log p0 -0.327
+  sde_learned  near blob  96.6%   blob std 0.115   mean log p0 -0.636
+  sde_exact    near blob  98.7%   blob std 0.102   mean log p0 -0.350
+  ode_learned  near blob  94.2%   blob std 0.123   mean log p0 -0.828
+  ode_exact    near blob  98.7%   blob std 0.100   mean log p0 -0.317
+  sde learned vs exact twin: median dist 0.007   other blob 2.5%
+  ode learned vs exact twin: median dist 0.009   other blob 2.8%
+  decode map: stray learned 5.2% / exact 1.3%   other blob 0.7%   stray in one map only 4.7%
+=== sweeps/component_std/component_std=0.2 ===
+  training loss 0.5116   floor 0.5080   excess E||eps_theta - eps*||^2 0.00312
+  data         near blob  98.9%   blob std 0.201   mean log p0 -1.713
+  sde_learned  near blob  95.9%   blob std 0.219   mean log p0 -1.896
+  sde_exact    near blob  98.8%   blob std 0.203   mean log p0 -1.733
+  ode_learned  near blob  95.5%   blob std 0.213   mean log p0 -1.830
+  ode_exact    near blob  98.7%   blob std 0.200   mean log p0 -1.702
+  sde learned vs exact twin: median dist 0.013   other blob 2.7%
+  ode learned vs exact twin: median dist 0.019   other blob 2.0%
+  decode map: stray learned 4.9% / exact 1.3%   other blob 0.5%   stray in one map only 4.3%
+=== sweeps/hidden_dim/hidden_dim=128 ===
+  training loss 0.5116   floor 0.5080   excess E||eps_theta - eps*||^2 0.00312
+  data         near blob  98.9%   blob std 0.201   mean log p0 -1.713
+  sde_learned  near blob  95.9%   blob std 0.219   mean log p0 -1.896
+  sde_exact    near blob  98.8%   blob std 0.203   mean log p0 -1.733
+  ode_learned  near blob  95.5%   blob std 0.213   mean log p0 -1.830
+  ode_exact    near blob  98.7%   blob std 0.200   mean log p0 -1.702
+  sde learned vs exact twin: median dist 0.013   other blob 2.7%
+  ode learned vs exact twin: median dist 0.019   other blob 2.0%
+  decode map: stray learned 4.9% / exact 1.3%   other blob 0.5%   stray in one map only 4.3%
+=== sweeps/hidden_dim/hidden_dim=256 ===
+  training loss 0.5123   floor 0.5080   excess E||eps_theta - eps*||^2 0.00218
+  data         near blob  98.9%   blob std 0.201   mean log p0 -1.713
+  sde_learned  near blob  97.0%   blob std 0.212   mean log p0 -1.823
+  sde_exact    near blob  98.8%   blob std 0.203   mean log p0 -1.733
+  ode_learned  near blob  96.6%   blob std 0.207   mean log p0 -1.770
+  ode_exact    near blob  98.7%   blob std 0.200   mean log p0 -1.702
+  sde learned vs exact twin: median dist 0.014   other blob 2.3%
+  ode learned vs exact twin: median dist 0.018   other blob 2.3%
+  decode map: stray learned 3.3% / exact 1.3%   other blob 1.0%   stray in one map only 2.9%
+=== sweeps/hidden_dim/hidden_dim=32 ===
+  training loss 0.5432   floor 0.5080   excess E||eps_theta - eps*||^2 0.03535
+  data         near blob  98.9%   blob std 0.201   mean log p0 -1.713
+  sde_learned  near blob  79.5%   blob std 0.314   mean log p0 -3.256
+  sde_exact    near blob  98.8%   blob std 0.203   mean log p0 -1.733
+  ode_learned  near blob  77.5%   blob std 0.325   mean log p0 -3.435
+  ode_exact    near blob  98.7%   blob std 0.200   mean log p0 -1.702
+  sde learned vs exact twin: median dist 0.201   other blob 13.1%
+  ode learned vs exact twin: median dist 0.169   other blob 4.9%
+  decode map: stray learned 22.2% / exact 1.3%   other blob 0.5%   stray in one map only 21.0%
+=== sweeps/hidden_dim/hidden_dim=64 ===
+  training loss 0.5139   floor 0.5080   excess E||eps_theta - eps*||^2 0.00730
+  data         near blob  98.9%   blob std 0.201   mean log p0 -1.713
+  sde_learned  near blob  94.0%   blob std 0.232   mean log p0 -2.048
+  sde_exact    near blob  98.8%   blob std 0.203   mean log p0 -1.733
+  ode_learned  near blob  92.5%   blob std 0.231   mean log p0 -2.031
+  ode_exact    near blob  98.7%   blob std 0.200   mean log p0 -1.702
+  sde learned vs exact twin: median dist 0.026   other blob 4.6%
+  ode learned vs exact twin: median dist 0.031   other blob 4.7%
+  decode map: stray learned 7.4% / exact 1.3%   other blob 2.0%   stray in one map only 6.9%
+=== sweeps/lr/lr=0.0001 ===
+  training loss 0.5567   floor 0.5080   excess E||eps_theta - eps*||^2 0.04852
+  data         near blob  98.9%   blob std 0.201   mean log p0 -1.713
+  sde_learned  near blob  70.7%   blob std 0.356   mean log p0 -3.974
+  sde_exact    near blob  98.8%   blob std 0.203   mean log p0 -1.733
+  ode_learned  near blob  70.2%   blob std 0.361   mean log p0 -4.057
+  ode_exact    near blob  98.7%   blob std 0.200   mean log p0 -1.702
+  sde learned vs exact twin: median dist 0.295   other blob 15.6%
+  ode learned vs exact twin: median dist 0.239   other blob 5.4%
+  decode map: stray learned 29.6% / exact 1.3%   other blob 0.2%   stray in one map only 28.3%
+=== sweeps/lr/lr=0.0003 ===
+  training loss 0.5300   floor 0.5080   excess E||eps_theta - eps*||^2 0.02180
+  data         near blob  98.9%   blob std 0.201   mean log p0 -1.713
+  sde_learned  near blob  85.1%   blob std 0.286   mean log p0 -2.801
+  sde_exact    near blob  98.8%   blob std 0.203   mean log p0 -1.733
+  ode_learned  near blob  83.8%   blob std 0.287   mean log p0 -2.800
+  ode_exact    near blob  98.7%   blob std 0.200   mean log p0 -1.702
+  sde learned vs exact twin: median dist 0.122   other blob 9.4%
+  ode learned vs exact twin: median dist 0.092   other blob 4.7%
+  decode map: stray learned 15.9% / exact 1.3%   other blob 0.8%   stray in one map only 15.0%
+=== sweeps/lr/lr=0.001 ===
+  training loss 0.5116   floor 0.5080   excess E||eps_theta - eps*||^2 0.00312
+  data         near blob  98.9%   blob std 0.201   mean log p0 -1.713
+  sde_learned  near blob  95.9%   blob std 0.219   mean log p0 -1.896
+  sde_exact    near blob  98.8%   blob std 0.203   mean log p0 -1.733
+  ode_learned  near blob  95.5%   blob std 0.213   mean log p0 -1.830
+  ode_exact    near blob  98.7%   blob std 0.200   mean log p0 -1.702
+  sde learned vs exact twin: median dist 0.013   other blob 2.7%
+  ode learned vs exact twin: median dist 0.019   other blob 2.0%
+  decode map: stray learned 4.9% / exact 1.3%   other blob 0.5%   stray in one map only 4.3%
+=== sweeps/lr/lr=0.003 ===
+  training loss 0.5105   floor 0.5080   excess E||eps_theta - eps*||^2 0.00225
+  data         near blob  98.9%   blob std 0.201   mean log p0 -1.713
+  sde_learned  near blob  97.2%   blob std 0.212   mean log p0 -1.818
+  sde_exact    near blob  98.8%   blob std 0.203   mean log p0 -1.733
+  ode_learned  near blob  97.5%   blob std 0.203   mean log p0 -1.736
+  ode_exact    near blob  98.7%   blob std 0.200   mean log p0 -1.702
+  sde learned vs exact twin: median dist 0.013   other blob 2.3%
+  ode learned vs exact twin: median dist 0.021   other blob 4.0%
+  decode map: stray learned 2.4% / exact 1.3%   other blob 3.1%   stray in one map only 2.5%
+=== sweeps/lr/lr=0.01 ===
+  training loss 0.5122   floor 0.5080   excess E||eps_theta - eps*||^2 0.00365
+  data         near blob  98.9%   blob std 0.201   mean log p0 -1.713
+  sde_learned  near blob  96.9%   blob std 0.214   mean log p0 -1.845
+  sde_exact    near blob  98.8%   blob std 0.203   mean log p0 -1.733
+  ode_learned  near blob  97.2%   blob std 0.210   mean log p0 -1.811
+  ode_exact    near blob  98.7%   blob std 0.200   mean log p0 -1.702
+  sde learned vs exact twin: median dist 0.015   other blob 3.1%
+  ode learned vs exact twin: median dist 0.024   other blob 5.1%
+  decode map: stray learned 2.7% / exact 1.3%   other blob 3.4%   stray in one map only 3.0%
+=== sweeps/n_components/n_components=16 ===
+  training loss 0.5497   floor 0.5448   excess E||eps_theta - eps*||^2 0.00427
+  data         near blob  99.5%   blob std 0.194   mean log p0 -2.267
+  sde_learned  near blob  98.9%   blob std 0.219   mean log p0 -2.488
+  sde_exact    near blob  99.5%   blob std 0.195   mean log p0 -2.283
+  ode_learned  near blob  98.1%   blob std 0.223   mean log p0 -2.525
+  ode_exact    near blob  99.3%   blob std 0.195   mean log p0 -2.280
+  sde learned vs exact twin: median dist 0.063   other blob 7.1%
+  ode learned vs exact twin: median dist 0.051   other blob 5.0%
+  decode map: stray learned 1.4% / exact 0.5%   other blob 4.3%   stray in one map only 0.9%
+=== sweeps/n_components/n_components=32 ===
+  training loss 0.5498   floor 0.5478   excess E||eps_theta - eps*||^2 0.00156
+  data         near blob  99.7%   blob std 0.159   mean log p0 -2.332
+  sde_learned  near blob  99.3%   blob std 0.166   mean log p0 -2.398
+  sde_exact    near blob  99.6%   blob std 0.162   mean log p0 -2.362
+  ode_learned  near blob  98.7%   blob std 0.171   mean log p0 -2.451
+  ode_exact    near blob  99.5%   blob std 0.160   mean log p0 -2.352
+  sde learned vs exact twin: median dist 0.019   other blob 6.4%
+  ode learned vs exact twin: median dist 0.023   other blob 7.5%
+  decode map: stray learned 1.1% / exact 0.2%   other blob 7.1%   stray in one map only 0.9%
+=== sweeps/n_components/n_components=4 ===
+  training loss 0.4188   floor 0.4136   excess E||eps_theta - eps*||^2 0.00154
+  data         near blob  98.9%   blob std 0.201   mean log p0 -1.020
+  sde_learned  near blob  98.3%   blob std 0.207   mean log p0 -1.080
+  sde_exact    near blob  98.8%   blob std 0.203   mean log p0 -1.032
+  ode_learned  near blob  98.1%   blob std 0.208   mean log p0 -1.083
+  ode_exact    near blob  98.6%   blob std 0.201   mean log p0 -1.018
+  sde learned vs exact twin: median dist 0.006   other blob 0.6%
+  ode learned vs exact twin: median dist 0.009   other blob 0.8%
+  decode map: stray learned 2.0% / exact 2.4%   other blob 0.0%   stray in one map only 2.4%
+=== sweeps/n_components/n_components=8 ===
+  training loss 0.5116   floor 0.5080   excess E||eps_theta - eps*||^2 0.00312
+  data         near blob  98.9%   blob std 0.201   mean log p0 -1.713
+  sde_learned  near blob  95.9%   blob std 0.219   mean log p0 -1.896
+  sde_exact    near blob  98.8%   blob std 0.203   mean log p0 -1.733
+  ode_learned  near blob  95.5%   blob std 0.213   mean log p0 -1.830
+  ode_exact    near blob  98.7%   blob std 0.200   mean log p0 -1.702
+  sde learned vs exact twin: median dist 0.013   other blob 2.7%
+  ode learned vs exact twin: median dist 0.019   other blob 2.0%
+  decode map: stray learned 4.9% / exact 1.3%   other blob 0.5%   stray in one map only 4.3%
+=== sweeps/n_layers/n_layers=1 ===
+  training loss 0.5548   floor 0.5080   excess E||eps_theta - eps*||^2 0.04842
+  data         near blob  98.9%   blob std 0.201   mean log p0 -1.713
+  sde_learned  near blob  72.1%   blob std 0.357   mean log p0 -3.962
+  sde_exact    near blob  98.8%   blob std 0.203   mean log p0 -1.733
+  ode_learned  near blob  68.4%   blob std 0.382   mean log p0 -4.420
+  ode_exact    near blob  98.7%   blob std 0.200   mean log p0 -1.702
+  sde learned vs exact twin: median dist 0.262   other blob 14.6%
+  ode learned vs exact twin: median dist 0.231   other blob 4.3%
+  decode map: stray learned 30.7% / exact 1.3%   other blob 0.1%   stray in one map only 29.5%
+=== sweeps/n_layers/n_layers=2 ===
+  training loss 0.5175   floor 0.5080   excess E||eps_theta - eps*||^2 0.00998
+  data         near blob  98.9%   blob std 0.201   mean log p0 -1.713
+  sde_learned  near blob  92.4%   blob std 0.245   mean log p0 -2.219
+  sde_exact    near blob  98.8%   blob std 0.203   mean log p0 -1.733
+  ode_learned  near blob  91.2%   blob std 0.244   mean log p0 -2.196
+  ode_exact    near blob  98.7%   blob std 0.200   mean log p0 -1.702
+  sde learned vs exact twin: median dist 0.045   other blob 6.3%
+  ode learned vs exact twin: median dist 0.038   other blob 4.2%
+  decode map: stray learned 8.5% / exact 1.3%   other blob 1.3%   stray in one map only 8.0%
+=== sweeps/n_layers/n_layers=3 ===
+  training loss 0.5116   floor 0.5080   excess E||eps_theta - eps*||^2 0.00312
+  data         near blob  98.9%   blob std 0.201   mean log p0 -1.713
+  sde_learned  near blob  95.9%   blob std 0.219   mean log p0 -1.896
+  sde_exact    near blob  98.8%   blob std 0.203   mean log p0 -1.733
+  ode_learned  near blob  95.5%   blob std 0.213   mean log p0 -1.830
+  ode_exact    near blob  98.7%   blob std 0.200   mean log p0 -1.702
+  sde learned vs exact twin: median dist 0.013   other blob 2.7%
+  ode learned vs exact twin: median dist 0.019   other blob 2.0%
+  decode map: stray learned 4.9% / exact 1.3%   other blob 0.5%   stray in one map only 4.3%
+=== sweeps/n_layers/n_layers=5 ===
+  training loss 0.5116   floor 0.5080   excess E||eps_theta - eps*||^2 0.00249
+  data         near blob  98.9%   blob std 0.201   mean log p0 -1.713
+  sde_learned  near blob  97.2%   blob std 0.212   mean log p0 -1.817
+  sde_exact    near blob  98.8%   blob std 0.203   mean log p0 -1.733
+  ode_learned  near blob  96.5%   blob std 0.209   mean log p0 -1.788
+  ode_exact    near blob  98.7%   blob std 0.200   mean log p0 -1.702
+  sde learned vs exact twin: median dist 0.012   other blob 2.2%
+  ode learned vs exact twin: median dist 0.018   other blob 2.9%
+  decode map: stray learned 3.2% / exact 1.3%   other blob 1.7%   stray in one map only 3.1%
+=== sweeps/t_min/t_min=0.0001 ===
+  training loss 0.5132   floor 0.5094   excess E||eps_theta - eps*||^2 0.00333
+  data         near blob  98.9%   blob std 0.201   mean log p0 -1.713
+  sde_learned  near blob  96.0%   blob std 0.218   mean log p0 -1.884
+  sde_exact    near blob  98.6%   blob std 0.204   mean log p0 -1.737
+  ode_learned  near blob  95.1%   blob std 0.213   mean log p0 -1.831
+  ode_exact    near blob  98.7%   blob std 0.200   mean log p0 -1.699
+  sde learned vs exact twin: median dist 0.013   other blob 2.8%
+  ode learned vs exact twin: median dist 0.019   other blob 2.2%
+  decode map: stray learned 4.9% / exact 1.3%   other blob 0.7%   stray in one map only 4.4%
+=== sweeps/t_min/t_min=0.001 ===
+  training loss 0.5116   floor 0.5080   excess E||eps_theta - eps*||^2 0.00312
+  data         near blob  98.9%   blob std 0.201   mean log p0 -1.713
+  sde_learned  near blob  95.9%   blob std 0.219   mean log p0 -1.896
+  sde_exact    near blob  98.8%   blob std 0.203   mean log p0 -1.733
+  ode_learned  near blob  95.5%   blob std 0.213   mean log p0 -1.830
+  ode_exact    near blob  98.7%   blob std 0.200   mean log p0 -1.702
+  sde learned vs exact twin: median dist 0.013   other blob 2.7%
+  ode learned vs exact twin: median dist 0.019   other blob 2.0%
+  decode map: stray learned 4.9% / exact 1.3%   other blob 0.5%   stray in one map only 4.3%
+=== sweeps/t_min/t_min=0.01 ===
+  training loss 0.4989   floor 0.4950   excess E||eps_theta - eps*||^2 0.00317
+  data         near blob  98.9%   blob std 0.201   mean log p0 -1.713
+  sde_learned  near blob  95.8%   blob std 0.223   mean log p0 -1.943
+  sde_exact    near blob  98.3%   blob std 0.209   mean log p0 -1.789
+  ode_learned  near blob  94.9%   blob std 0.221   mean log p0 -1.916
+  ode_exact    near blob  98.4%   blob std 0.205   mean log p0 -1.749
+  sde learned vs exact twin: median dist 0.012   other blob 2.8%
+  ode learned vs exact twin: median dist 0.020   other blob 2.8%
+  decode map: stray learned 5.3% / exact 1.4%   other blob 1.0%   stray in one map only 4.7%
+=== sweeps/t_min/t_min=0.05 ===
+  training loss 0.4552   floor 0.4512   excess E||eps_theta - eps*||^2 0.00305
+  data         near blob  98.9%   blob std 0.201   mean log p0 -1.713
+  sde_learned  near blob  88.9%   blob std 0.275   mean log p0 -2.602
+  sde_exact    near blob  92.4%   blob std 0.263   mean log p0 -2.433
+  ode_learned  near blob  88.1%   blob std 0.274   mean log p0 -2.587
+  ode_exact    near blob  92.5%   blob std 0.261   mean log p0 -2.418
+  sde learned vs exact twin: median dist 0.013   other blob 2.6%
+  ode learned vs exact twin: median dist 0.021   other blob 2.1%
+  decode map: stray learned 11.8% / exact 7.3%   other blob 0.0%   stray in one map only 6.1%
+=== sweeps/time_scale/time_scale=16 ===
+  training loss 0.5116   floor 0.5080   excess E||eps_theta - eps*||^2 0.00312
+  data         near blob  98.9%   blob std 0.201   mean log p0 -1.713
+  sde_learned  near blob  95.9%   blob std 0.219   mean log p0 -1.896
+  sde_exact    near blob  98.8%   blob std 0.203   mean log p0 -1.733
+  ode_learned  near blob  95.5%   blob std 0.213   mean log p0 -1.830
+  ode_exact    near blob  98.7%   blob std 0.200   mean log p0 -1.702
+  sde learned vs exact twin: median dist 0.013   other blob 2.7%
+  ode learned vs exact twin: median dist 0.019   other blob 2.0%
+  decode map: stray learned 4.9% / exact 1.3%   other blob 0.5%   stray in one map only 4.3%
+=== sweeps/time_scale/time_scale=2 ===
+  training loss 0.5111   floor 0.5080   excess E||eps_theta - eps*||^2 0.00257
+  data         near blob  98.9%   blob std 0.201   mean log p0 -1.713
+  sde_learned  near blob  96.5%   blob std 0.215   mean log p0 -1.854
+  sde_exact    near blob  98.8%   blob std 0.203   mean log p0 -1.733
+  ode_learned  near blob  95.0%   blob std 0.217   mean log p0 -1.873
+  ode_exact    near blob  98.7%   blob std 0.200   mean log p0 -1.702
+  sde learned vs exact twin: median dist 0.013   other blob 2.5%
+  ode learned vs exact twin: median dist 0.015   other blob 2.4%
+  decode map: stray learned 4.7% / exact 1.3%   other blob 0.6%   stray in one map only 4.3%
+=== sweeps/time_scale/time_scale=4 ===
+  training loss 0.5109   floor 0.5080   excess E||eps_theta - eps*||^2 0.00239
+  data         near blob  98.9%   blob std 0.201   mean log p0 -1.713
+  sde_learned  near blob  96.1%   blob std 0.216   mean log p0 -1.868
+  sde_exact    near blob  98.8%   blob std 0.203   mean log p0 -1.733
+  ode_learned  near blob  95.1%   blob std 0.216   mean log p0 -1.866
+  ode_exact    near blob  98.7%   blob std 0.200   mean log p0 -1.702
+  sde learned vs exact twin: median dist 0.012   other blob 2.6%
+  ode learned vs exact twin: median dist 0.017   other blob 2.4%
+  decode map: stray learned 4.8% / exact 1.3%   other blob 0.6%   stray in one map only 4.3%
+=== sweeps/time_scale/time_scale=64 ===
+  training loss 0.5137   floor 0.5080   excess E||eps_theta - eps*||^2 0.00530
+  data         near blob  98.9%   blob std 0.201   mean log p0 -1.713
+  sde_learned  near blob  97.2%   blob std 0.205   mean log p0 -1.750
+  sde_exact    near blob  98.8%   blob std 0.203   mean log p0 -1.733
+  ode_learned  near blob  95.6%   blob std 0.210   mean log p0 -1.801
+  ode_exact    near blob  98.7%   blob std 0.200   mean log p0 -1.702
+  sde learned vs exact twin: median dist 0.023   other blob 3.5%
+  ode learned vs exact twin: median dist 0.018   other blob 3.1%
+  decode map: stray learned 3.8% / exact 1.3%   other blob 1.5%   stray in one map only 3.5%
+run                                        loss   floor   excess  SDE near  ODE near    exact S/O  logp SDE  logp ODE  logp ex  logp data  ODE twin  twin blob  map blob  map stray
+activation/relu_seed0                    0.5116  0.5080  0.00312     95.9%     95.5%  98.8%/98.7%    -1.896    -1.830   -1.702     -1.713     0.019       2.0%      0.5%       4.3%
+activation/relu_seed1                    0.5100  0.5080  0.00295     96.8%     95.4%  98.8%/98.9%    -1.812    -1.835   -1.706     -1.705     0.019       2.6%      0.9%       4.0%
+activation/relu_seed2                    0.5110  0.5080  0.00310     96.3%     95.0%  98.9%/98.8%    -1.831    -1.847   -1.705     -1.717     0.017       3.0%      1.3%       4.1%
+activation/silu_seed0                    0.5190  0.5080  0.01047     92.6%     92.5%  98.8%/98.7%    -2.222    -2.010   -1.702     -1.713     0.047       6.0%      2.7%       7.2%
+activation/silu_seed1                    0.5138  0.5080  0.00659     94.2%     94.5%  98.8%/98.9%    -1.997    -1.860   -1.706     -1.705     0.044       4.8%      2.8%       4.9%
+activation/silu_seed2                    0.5158  0.5080  0.00779     94.9%     94.2%  98.9%/98.8%    -1.939    -1.893   -1.705     -1.717     0.044       4.8%      2.2%       5.3%
+activation_30k/relu_seed0                0.5110  0.5080  0.00127     97.6%     97.8%  98.8%/98.7%    -1.784    -1.710   -1.702     -1.713     0.015       2.2%      1.0%       2.5%
+activation_30k/relu_seed1                0.5090  0.5080  0.00102     98.0%     97.8%  98.8%/98.9%    -1.730    -1.724   -1.706     -1.705     0.011       2.6%      1.3%       2.2%
+activation_30k/relu_seed2                0.5108  0.5080  0.00108     98.3%     97.7%  98.9%/98.8%    -1.726    -1.717   -1.705     -1.717     0.013       2.7%      1.4%       2.2%
+activation_30k/silu_seed0                0.5113  0.5080  0.00156     97.2%     96.1%  98.8%/98.7%    -1.793    -1.789   -1.702     -1.713     0.019       3.3%      1.5%       3.2%
+activation_30k/silu_seed1                0.5095  0.5080  0.00154     97.5%     96.9%  98.8%/98.9%    -1.757    -1.745   -1.706     -1.705     0.019       3.2%      1.7%       3.1%
+activation_30k/silu_seed2                0.5114  0.5080  0.00181     97.4%     96.5%  98.9%/98.8%    -1.738    -1.722   -1.705     -1.717     0.026       4.1%      2.4%       3.2%
+sweeps/beta_max/beta_max=10              0.7178  0.7126  0.00362     97.1%     96.0%  98.9%/98.7%    -1.801    -1.789   -1.699     -1.713     0.014       1.7%      0.5%       3.2%
+sweeps/beta_max/beta_max=2               1.1482  1.1391  0.00616     98.0%     96.7%  98.9%/98.5%    -1.706    -1.761   -1.709     -1.713     0.010       0.9%      0.1%       2.9%
+sweeps/beta_max/beta_max=20              0.5116  0.5080  0.00312     95.9%     95.5%  98.8%/98.7%    -1.896    -1.830   -1.702     -1.713     0.019       2.0%      0.5%       4.3%
+sweeps/beta_max/beta_max=5               0.9611  0.9524  0.00459     97.3%     96.4%  98.9%/98.8%    -1.786    -1.759   -1.677     -1.713     0.011       1.4%      0.2%       3.2%
+sweeps/beta_max/beta_max=50              0.3253  0.3241  0.00276     96.2%     94.7%  98.7%/98.7%    -1.902    -1.887   -1.701     -1.713     0.035       5.2%      3.1%       5.3%
+sweeps/component_std/component_std=0.05  0.3977  0.3925  0.00374     95.7%     93.3%  98.6%/98.6%     0.482    -0.330    1.045      1.059     0.006       3.2%      1.1%       5.6%
+sweeps/component_std/component_std=0.1   0.4394  0.4352  0.00350     96.6%     94.2%  98.7%/98.7%    -0.636    -0.828   -0.317     -0.327     0.009       2.8%      0.7%       4.7%
+sweeps/component_std/component_std=0.2   0.5116  0.5080  0.00312     95.9%     95.5%  98.8%/98.7%    -1.896    -1.830   -1.702     -1.713     0.019       2.0%      0.5%       4.3%
+sweeps/hidden_dim/hidden_dim=128         0.5116  0.5080  0.00312     95.9%     95.5%  98.8%/98.7%    -1.896    -1.830   -1.702     -1.713     0.019       2.0%      0.5%       4.3%
+sweeps/hidden_dim/hidden_dim=256         0.5123  0.5080  0.00218     97.0%     96.6%  98.8%/98.7%    -1.823    -1.770   -1.702     -1.713     0.018       2.3%      1.0%       2.9%
+sweeps/hidden_dim/hidden_dim=32          0.5432  0.5080  0.03535     79.5%     77.5%  98.8%/98.7%    -3.256    -3.435   -1.702     -1.713     0.169       4.9%      0.5%      21.0%
+sweeps/hidden_dim/hidden_dim=64          0.5139  0.5080  0.00730     94.0%     92.5%  98.8%/98.7%    -2.048    -2.031   -1.702     -1.713     0.031       4.7%      2.0%       6.9%
+sweeps/lr/lr=0.0001                      0.5567  0.5080  0.04852     70.7%     70.2%  98.8%/98.7%    -3.974    -4.057   -1.702     -1.713     0.239       5.4%      0.2%      28.3%
+sweeps/lr/lr=0.0003                      0.5300  0.5080  0.02180     85.1%     83.8%  98.8%/98.7%    -2.801    -2.800   -1.702     -1.713     0.092       4.7%      0.8%      15.0%
+sweeps/lr/lr=0.001                       0.5116  0.5080  0.00312     95.9%     95.5%  98.8%/98.7%    -1.896    -1.830   -1.702     -1.713     0.019       2.0%      0.5%       4.3%
+sweeps/lr/lr=0.003                       0.5105  0.5080  0.00225     97.2%     97.5%  98.8%/98.7%    -1.818    -1.736   -1.702     -1.713     0.021       4.0%      3.1%       2.5%
+sweeps/lr/lr=0.01                        0.5122  0.5080  0.00365     96.9%     97.2%  98.8%/98.7%    -1.845    -1.811   -1.702     -1.713     0.024       5.1%      3.4%       3.0%
+sweeps/n_components/n_components=16      0.5497  0.5448  0.00427     98.9%     98.1%  99.5%/99.3%    -2.488    -2.525   -2.280     -2.267     0.051       5.0%      4.3%       0.9%
+sweeps/n_components/n_components=32      0.5498  0.5478  0.00156     99.3%     98.7%  99.6%/99.5%    -2.398    -2.451   -2.352     -2.332     0.023       7.5%      7.1%       0.9%
+sweeps/n_components/n_components=4       0.4188  0.4136  0.00154     98.3%     98.1%  98.8%/98.6%    -1.080    -1.083   -1.018     -1.020     0.009       0.8%      0.0%       2.4%
+sweeps/n_components/n_components=8       0.5116  0.5080  0.00312     95.9%     95.5%  98.8%/98.7%    -1.896    -1.830   -1.702     -1.713     0.019       2.0%      0.5%       4.3%
+sweeps/n_layers/n_layers=1               0.5548  0.5080  0.04842     72.1%     68.4%  98.8%/98.7%    -3.962    -4.420   -1.702     -1.713     0.231       4.3%      0.1%      29.5%
+sweeps/n_layers/n_layers=2               0.5175  0.5080  0.00998     92.4%     91.2%  98.8%/98.7%    -2.219    -2.196   -1.702     -1.713     0.038       4.2%      1.3%       8.0%
+sweeps/n_layers/n_layers=3               0.5116  0.5080  0.00312     95.9%     95.5%  98.8%/98.7%    -1.896    -1.830   -1.702     -1.713     0.019       2.0%      0.5%       4.3%
+sweeps/n_layers/n_layers=5               0.5116  0.5080  0.00249     97.2%     96.5%  98.8%/98.7%    -1.817    -1.788   -1.702     -1.713     0.018       2.9%      1.7%       3.1%
+sweeps/t_min/t_min=0.0001                0.5132  0.5094  0.00333     96.0%     95.1%  98.6%/98.7%    -1.884    -1.831   -1.699     -1.713     0.019       2.2%      0.7%       4.4%
+sweeps/t_min/t_min=0.001                 0.5116  0.5080  0.00312     95.9%     95.5%  98.8%/98.7%    -1.896    -1.830   -1.702     -1.713     0.019       2.0%      0.5%       4.3%
+sweeps/t_min/t_min=0.01                  0.4989  0.4950  0.00317     95.8%     94.9%  98.3%/98.4%    -1.943    -1.916   -1.749     -1.713     0.020       2.8%      1.0%       4.7%
+sweeps/t_min/t_min=0.05                  0.4552  0.4512  0.00305     88.9%     88.1%  92.4%/92.5%    -2.602    -2.587   -2.418     -1.713     0.021       2.1%      0.0%       6.1%
+sweeps/time_scale/time_scale=16          0.5116  0.5080  0.00312     95.9%     95.5%  98.8%/98.7%    -1.896    -1.830   -1.702     -1.713     0.019       2.0%      0.5%       4.3%
+sweeps/time_scale/time_scale=2           0.5111  0.5080  0.00257     96.5%     95.0%  98.8%/98.7%    -1.854    -1.873   -1.702     -1.713     0.015       2.4%      0.6%       4.3%
+sweeps/time_scale/time_scale=4           0.5109  0.5080  0.00239     96.1%     95.1%  98.8%/98.7%    -1.868    -1.866   -1.702     -1.713     0.017       2.4%      0.6%       4.3%
+sweeps/time_scale/time_scale=64          0.5137  0.5080  0.00530     97.2%     95.6%  98.8%/98.7%    -1.750    -1.801   -1.702     -1.713     0.018       3.1%      1.5%       3.5%
+
+floor     = training loss of the exact predictor eps* = -sigma_t * score
+excess    = E||eps_theta - eps*||^2 over the training t ~ U[t_min, T]; loss ~ floor + excess
+exact S/O = near-blob share of the exact-score SDE / ODE samples (same x_T)
+logp      = mean log p_0 of the samples under the true mixture density
+ODE twin  = median distance between learned- and exact-score ODE samples from the same x_T
+twin blob = share of those pairs that end at different blobs
+map blob  = N(0, I) probability of decoding to a different blob than the exact map
+map stray = N(0, I) probability of being a stray in one map but not the other

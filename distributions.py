@@ -76,35 +76,65 @@ def sample_data(n_components, weights, means, covariances, n, generator=None):
     return x0
 
 # ---------------------------------------------------------------------------
-# 2. Noise schedule (variance-preserving, linear beta)
+# 2. Noise schedule (variance-preserving)
 #    Each takes t of any shape, usually (B, 1), and returns the same shape.
+#
+#    kind picks the shape of beta(t). All three add the same total noise
+#    B(T) = (beta_min + beta_max) T / 2, so they end at the same a_T and differ
+#    only in WHEN the noise is added:
+#        "linear"   : beta = beta_min + (beta_max - beta_min) t / T      (default)
+#        "constant" : beta = (beta_min + beta_max) / 2                    (early noise)
+#        "late"     : beta = beta_min + 2 (beta_max - beta_min) (t / T)^3 (late noise;
+#                     reaches 2 beta_max - beta_min at t = T)
 # ---------------------------------------------------------------------------
 
-def beta(t, beta_min, beta_max, t_max):
-    """Noise rate beta(t), rising linearly from beta_min at t=0 to beta_max at t=T."""
-    return beta_min + (beta_max - beta_min) * t / t_max
+SCHEDULE_KINDS = ("linear", "constant", "late")
 
 
-def integrated_beta(t, beta_min, beta_max, t_max):
-    """B(t) = integral of beta from 0 to t = beta_min t + (beta_max - beta_min) t^2 / (2T)."""
-    B_t = beta_min * t + (beta_max - beta_min) * t**2 / (2 * t_max)
-    return B_t
+def _check_kind(kind):
+    if kind not in SCHEDULE_KINDS:
+        raise ValueError(f"kind must be one of {SCHEDULE_KINDS}, got {kind!r}")
 
 
-def a(t, beta_min, beta_max, t_max):
+def beta(t, beta_min, beta_max, t_max, kind="linear"):
+    """Noise rate beta(t); its shape over t is set by kind (see above)."""
+    _check_kind(kind)
+    if kind == "linear":
+        return beta_min + (beta_max - beta_min) * t / t_max
+    if kind == "constant":
+        return (beta_min + beta_max) / 2 + 0 * t
+    return beta_min + 2 * (beta_max - beta_min) * (t / t_max) ** 3
+
+
+def integrated_beta(t, beta_min, beta_max, t_max, kind="linear"):
+    """
+    B(t) = integral of beta from 0 to t:
+        linear   : beta_min t + (beta_max - beta_min) t^2 / (2T)
+        constant : (beta_min + beta_max) t / 2
+        late     : beta_min t + (beta_max - beta_min) t^4 / (2 T^3)
+    """
+    _check_kind(kind)
+    if kind == "linear":
+        return beta_min * t + (beta_max - beta_min) * t**2 / (2 * t_max)
+    if kind == "constant":
+        return (beta_min + beta_max) * t / 2
+    return beta_min * t + (beta_max - beta_min) * t**4 / (2 * t_max**3)
+
+
+def a(t, beta_min, beta_max, t_max, kind="linear"):
     """Signal scale a_t = exp(-B(t) / 2): how much of x0 is left at time t (1 -> ~0)."""
-    B_t = integrated_beta(t, beta_min, beta_max, t_max)
+    B_t = integrated_beta(t, beta_min, beta_max, t_max, kind)
     return torch.exp(-B_t / 2)
 
 
-def sigma(t, beta_min, beta_max, t_max):
+def sigma(t, beta_min, beta_max, t_max, kind="linear"):
     """
     Noise scale sigma_t = sqrt(1 - a_t^2): std of X_t given x0 (0 -> ~1).
 
     Not the mixture's std, and not the SDE diffusion coefficient sqrt(beta(t)).
     Uses -expm1(-B) for 1 - exp(-B) so it stays accurate when t is tiny.
     """
-    B_t = integrated_beta(t, beta_min, beta_max, t_max)
+    B_t = integrated_beta(t, beta_min, beta_max, t_max, kind)
     sigma_t = torch.sqrt(-torch.expm1(-B_t))
     return sigma_t
 
@@ -113,7 +143,7 @@ def sigma(t, beta_min, beta_max, t_max):
 # 3. Forward noising at a given time, and training-time sampling
 # ---------------------------------------------------------------------------
 
-def forward_sample(x0, t, beta_min, beta_max, t_max, generator=None):
+def forward_sample(x0, t, beta_min, beta_max, t_max, generator=None, kind="linear"):
     """
     Sample X_t | x0 ~ N(a_t x0, sigma_t^2 I) in closed form: xt = a_t x0 + sigma_t eps.
 
@@ -129,7 +159,7 @@ def forward_sample(x0, t, beta_min, beta_max, t_max, generator=None):
     samples, not one path. Use simulate_forward_sde for connected paths.
     """
     eps = torch.randn_like(x0, generator=generator)
-    xt = a(t, beta_min, beta_max, t_max) * x0 + sigma(t, beta_min, beta_max, t_max) * eps
+    xt = a(t, beta_min, beta_max, t_max, kind) * x0 + sigma(t, beta_min, beta_max, t_max, kind) * eps
     return xt, eps
 
 
@@ -147,7 +177,7 @@ def sample_time(n, t_min, t_max, generator=None):
 # 4. Data products for the plots (passed to helper_plotting.py)
 # ---------------------------------------------------------------------------
 
-def schedule_on_grid(beta_min, beta_max, t_max, n_points=500):
+def schedule_on_grid(beta_min, beta_max, t_max, n_points=500, kind="linear"):
     """
     The whole schedule evaluated on n_points even times in [0, T], for plot_schedule.
 
@@ -157,12 +187,12 @@ def schedule_on_grid(beta_min, beta_max, t_max, n_points=500):
         t_cross              : float, time where a_t = sigma_t (signal = noise)
     """
     t = torch.linspace(0, t_max, n_points).unsqueeze(1)
-    a_t = a(t, beta_min, beta_max, t_max)
-    sigma_t = sigma(t, beta_min, beta_max, t_max)
+    a_t = a(t, beta_min, beta_max, t_max, kind)
+    sigma_t = sigma(t, beta_min, beta_max, t_max, kind)
     schedule = {
         "t": t,
-        "beta": beta(t, beta_min, beta_max, t_max),
-        "B": integrated_beta(t, beta_min, beta_max, t_max),
+        "beta": beta(t, beta_min, beta_max, t_max, kind),
+        "B": integrated_beta(t, beta_min, beta_max, t_max, kind),
         "a": a_t,
         "sigma": sigma_t,
         "a2_plus_sigma2": a_t**2 + sigma_t**2,
