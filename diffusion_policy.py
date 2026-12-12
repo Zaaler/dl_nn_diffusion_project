@@ -766,9 +766,3 @@ def run_sweep(param, values, *, save_dir="plots/sweeps", rerun=True, **fixed):
 
 if __name__ == "__main__":
     run_experiment("baseline")
-
-    # Examples of comparison runs:
-    # run_experiment("time_scale_4", time_scale=4.0)
-    # run_experiment("long_train", n_train_steps=30000)
-    # for seed in range(4):
-    #     run_experiment(f"baseline_seed{seed}", seed=seed)

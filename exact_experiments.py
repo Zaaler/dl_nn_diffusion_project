@@ -30,7 +30,7 @@ import matplotlib.pyplot as plt
 import torch
 
 from analytical import exact_score, marginal_pdf
-from distributions import build_mixture, sample_data, forward_sample, sigma
+from distributions import sample_data, forward_sample, sigma
 from diffusion_policy import (
     reverse_sde_sample, probability_flow_sample, sample_quality, eps_to_score,
 )

@@ -13,6 +13,8 @@ animation) to also write the figure to disk.
 
 import math
 
+import matplotlib.colors as mcolors
+import matplotlib.patheffects as patheffects
 import matplotlib.pyplot as plt
 import torch
 from matplotlib.collections import LineCollection
@@ -871,6 +873,73 @@ def plot_exact_error_map(emap, means, save_path=None, show=False, per_panel=Fals
     if not per_panel:
         fig.colorbar(im, ax=axes[0].tolist(), shrink=0.85, label=label)
     fig.suptitle(f'{title}  (white: p_t at 10%, 1%, 0.1% of peak)')
+    return _finish(fig, save_path, show)
+
+
+def plot_score_error_with_density(smap, means, sigmas, points=None, shared_scale=False,
+                                  save_path=None, show=False):
+    """
+    Two rows, one column per t (in the order given, e.g. noisy -> clean):
+        top    the noised mixture p_t (exact density), each panel scaled to its own peak;
+               or, if points is given, samples from p_t: points = {"xt": [(n, 2) per t],
+               "angle": (n,) angle of each point's clean x0, used as its colour}
+        bottom ||s_theta - s||, the learned minus the analytical score, one colour scale
+               per panel (the error grows like 1/sigma_t), white contours of p_t at
+               10%, 1%, 0.1% of its peak. shared_scale: one log colour scale for all
+               panels instead (errors span ~0.01 to ~20, so a shared linear scale would
+               leave the large-t panels black).
+    + marks the clean blob centres.
+    """
+    xs, err, dens = smap["xs"], smap["err"], smap["density"]
+    lim = float(xs[-1])
+    n = len(smap["times"])
+    fig, axes = plt.subplots(2, n, figsize=(3.9 * n, 8.3), squeeze=False, layout='constrained')
+    norm = None
+    if shared_scale:
+        flat = err.flatten()
+        norm = mcolors.LogNorm(vmin=max(float(torch.quantile(flat, 0.01)), 1e-3),
+                               vmax=float(torch.quantile(flat, 0.995)))
+    for j, (t, s, e, d) in enumerate(zip(smap["times"], sigmas, err, dens)):
+        peak = float(d.max())
+        ax = axes[0, j]
+        if points is None:
+            ax.imshow((d / peak).numpy(), origin='lower', extent=[-lim, lim, -lim, lim],
+                      cmap='Blues', vmin=0, vmax=1)
+        else:
+            x = points["xt"][j]
+            ax.scatter(x[:, 0], x[:, 1], s=2, alpha=0.5, lw=0, c=points["angle"], **ANGLE_COLOR)
+        ax.set_title(f't = {t:g}   (σₜ = {s:.2f})', fontsize=12)
+        ax = axes[1, j]
+        if shared_scale:
+            im = ax.imshow(e.numpy(), origin='lower', extent=[-lim, lim, -lim, lim], cmap='magma',
+                           norm=norm)
+        else:
+            im = ax.imshow(e.numpy(), origin='lower', extent=[-lim, lim, -lim, lim], cmap='magma',
+                           vmin=0, vmax=float(torch.quantile(e.flatten(), 0.99)))
+        cs = ax.contour(xs.numpy(), xs.numpy(), d.numpy(),
+                        levels=[1e-3 * peak, 1e-2 * peak, 1e-1 * peak],
+                        colors='white', linewidths=0.7, alpha=0.8)
+        if shared_scale:   # light panels at small t: outline the contours so they stay visible
+            cs.set(path_effects=[patheffects.withStroke(linewidth=2.0, foreground='black')])
+        if not shared_scale:
+            fig.colorbar(im, ax=ax, location='bottom', shrink=0.85, label='||s_θ − s||')
+        for i, ax in enumerate(axes[:, j]):
+            # orange + would vanish among orange points; black on the points panels
+            plus = ax.scatter(means[:, 0], means[:, 1], marker='+', s=40, lw=1,
+                              color='black' if (i == 0 and points is not None) else 'tab:orange')
+            if shared_scale and i == 1:
+                plus.set(path_effects=[patheffects.withStroke(linewidth=2.5, foreground='black')])
+            square_axes(ax, lim)
+            ax.set_xticks([])
+            ax.set_yticks([])
+    axes[0, 0].set_ylabel('noised distribution pₜ\n(each panel scaled to its peak)' if points is None
+                          else 'samples from pₜ\n(colour = blob it came from)', fontsize=11)
+    axes[1, 0].set_ylabel('score error ||s_θ − s||\n(white: pₜ at 10%, 1%, 0.1% of peak)', fontsize=11)
+    if shared_scale:
+        fig.colorbar(im, ax=axes[1, :].tolist(), location='bottom', shrink=0.5, aspect=40,
+                     label='||s_θ − s||  (log scale, same for every panel)')
+    fig.suptitle('Learned vs analytical score' if shared_scale
+                 else 'Learned vs analytical score, from noise to data  →', fontsize=14)
     return _finish(fig, save_path, show)
 
 

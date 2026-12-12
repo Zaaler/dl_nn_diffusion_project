@@ -15,7 +15,7 @@ Per network (all against the exact score, nothing against mixture parameters onl
                (true density), near-blob share, and the share of learned/exact
                twins that end at different blobs.
 
-"Solved" (SOLVED_TOL): for both samplers, the learned samples' mean log p_0 is
+"Solved" (TOL_LOGP, TOL_NEAR): for both samplers, the learned samples' mean log p_0 is
 within TOL_LOGP nats of the exact-score samples' and the near-blob share within
 TOL_NEAR of theirs (means over seeds). Changing the tolerances only re-runs the
 analysis, not the training.
@@ -33,7 +33,6 @@ Outputs in plots/capacity/:
     python capacity_study.py --quick    # tiny smoke test in plots/capacity_quick/
 """
 
-import math
 import os
 import sys
 import time

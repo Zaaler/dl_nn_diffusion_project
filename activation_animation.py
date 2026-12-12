@@ -33,7 +33,7 @@ import torch
 
 from compare_exact import load_run
 from diffusion_policy import NoisePredictor, eps_to_score, reverse_sde_sample
-from distributions import build_mixture, sigma
+from distributions import sigma
 from layer_analysis import capture
 from helper_plotting import animate_layer_activations
 

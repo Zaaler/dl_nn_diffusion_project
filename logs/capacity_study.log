@@ -16,3 +16,148 @@ exact-score reference samples ...
 [ 15/105] width  128 depth 1  seed 2   params    4738   excess 0.02921   log p0 SDE -3.157 ODE -3.415   (74s)
 [ 16/105] width  256 depth 1  seed 0   params    9474   excess 0.02584   log p0 SDE -3.015 ODE -3.080   (99s)
 [ 17/105] width  256 depth 1  seed 1   params    9474   excess 0.02794   log p0 SDE -3.143 ODE -3.363   (80s)
+[ 18/105] width  256 depth 1  seed 2   params    9474   excess 0.02056   log p0 SDE -2.784 ODE -2.781   (128s)
+[ 19/105] width  512 depth 1  seed 0   params   18946   excess 0.01691   log p0 SDE -2.658 ODE -2.702   (127s)
+[ 20/105] width  512 depth 1  seed 1   params   18946   excess 0.01798   log p0 SDE -2.705 ODE -2.733   (128s)
+[ 21/105] width  512 depth 1  seed 2   params   18946   excess 0.01605   log p0 SDE -2.618 ODE -2.680   (24s)
+[ 22/105] width    8 depth 2  seed 0   params     370   excess 0.07112   log p0 SDE -5.006 ODE -8.924   (26s)
+[ 23/105] width    8 depth 2  seed 1   params     370   excess 0.07165   log p0 SDE -4.326 ODE -8.086   (25s)
+[ 24/105] width    8 depth 2  seed 2   params     370   excess 0.06705   log p0 SDE -4.386 ODE -14.211   (28s)
+[ 25/105] width   16 depth 2  seed 0   params     866   excess 0.03035   log p0 SDE -2.865 ODE -3.115   (27s)
+[ 26/105] width   16 depth 2  seed 1   params     866   excess 0.03704   log p0 SDE -3.159 ODE -3.263   (26s)
+[ 27/105] width   16 depth 2  seed 2   params     866   excess 0.02374   log p0 SDE -2.624 ODE -2.625   (29s)
+[ 28/105] width   32 depth 2  seed 0   params    2242   excess 0.01945   log p0 SDE -2.573 ODE -2.553   (27s)
+[ 29/105] width   32 depth 2  seed 1   params    2242   excess 0.01313   log p0 SDE -2.266 ODE -2.294   (28s)
+[ 30/105] width   32 depth 2  seed 2   params    2242   excess 0.01490   log p0 SDE -2.341 ODE -2.435   (28s)
+[ 31/105] width   64 depth 2  seed 0   params    6530   excess 0.00614   log p0 SDE -1.986 ODE -1.966   (37s)
+[ 32/105] width   64 depth 2  seed 1   params    6530   excess 0.00431   log p0 SDE -1.904 ODE -1.849   (27s)
+[ 33/105] width   64 depth 2  seed 2   params    6530   excess 0.00536   log p0 SDE -1.951 ODE -1.964   (32s)
+[ 34/105] width  128 depth 2  seed 0   params   21250   excess 0.00228   log p0 SDE -1.821 ODE -1.773   (26s)
+[ 35/105] width  128 depth 2  seed 1   params   21250   excess 0.00222   log p0 SDE -1.830 ODE -1.779   (34s)
+[ 36/105] width  128 depth 2  seed 2   params   21250   excess 0.00184   log p0 SDE -1.800 ODE -1.764   (27s)
+[ 37/105] width  256 depth 2  seed 0   params   75266   excess 0.00172   log p0 SDE -1.850 ODE -1.801   (29s)
+[ 38/105] width  256 depth 2  seed 1   params   75266   excess 0.00141   log p0 SDE -1.807 ODE -1.756   (29s)
+[ 39/105] width  256 depth 2  seed 2   params   75266   excess 0.00159   log p0 SDE -1.819 ODE -1.823   (30s)
+[ 40/105] width  512 depth 2  seed 0   params  281602   excess 0.00125   log p0 SDE -1.815 ODE -1.790   (33s)
+[ 41/105] width  512 depth 2  seed 1   params  281602   excess 0.00109   log p0 SDE -1.810 ODE -1.767   (31s)
+[ 42/105] width  512 depth 2  seed 2   params  281602   excess 0.00113   log p0 SDE -1.798 ODE -1.762   (30s)
+[ 43/105] width    8 depth 3  seed 0   params     442   excess 0.06753   log p0 SDE -4.043 ODE -20.635   (31s)
+[ 44/105] width    8 depth 3  seed 1   params     442   excess 0.05908   log p0 SDE -3.959 ODE -4.052   (31s)
+[ 45/105] width    8 depth 3  seed 2   params     442   excess 0.05030   log p0 SDE -3.685 ODE -5.324   (31s)
+[ 46/105] width   16 depth 3  seed 0   params    1138   excess 0.03345   log p0 SDE -3.001 ODE -3.288   (31s)
+[ 47/105] width   16 depth 3  seed 1   params    1138   excess 0.03328   log p0 SDE -2.922 ODE -3.151   (32s)
+[ 48/105] width   16 depth 3  seed 2   params    1138   excess 0.03132   log p0 SDE -3.017 ODE -3.126   (32s)
+[ 49/105] width   32 depth 3  seed 0   params    3298   excess 0.00993   log p0 SDE -2.079 ODE -2.018   (31s)
+[ 50/105] width   32 depth 3  seed 1   params    3298   excess 0.00675   log p0 SDE -1.914 ODE -1.909   (31s)
+[ 51/105] width   32 depth 3  seed 2   params    3298   excess 0.00692   log p0 SDE -1.876 ODE -1.923   (31s)
+[ 52/105] width   64 depth 3  seed 0   params   10690   excess 0.00229   log p0 SDE -1.824 ODE -1.815   (30s)
+[ 53/105] width   64 depth 3  seed 1   params   10690   excess 0.00225   log p0 SDE -1.809 ODE -1.798   (31s)
+[ 54/105] width   64 depth 3  seed 2   params   10690   excess 0.00249   log p0 SDE -1.795 ODE -1.765   (29s)
+[ 55/105] width  128 depth 3  seed 0   params   37762   excess 0.00127   log p0 SDE -1.784 ODE -1.710   (31s)
+[ 56/105] width  128 depth 3  seed 1   params   37762   excess 0.00102   log p0 SDE -1.770 ODE -1.716   (31s)
+[ 57/105] width  128 depth 3  seed 2   params   37762   excess 0.00108   log p0 SDE -1.759 ODE -1.716   (31s)
+[ 58/105] width  256 depth 3  seed 0   params  141058   excess 0.00099   log p0 SDE -1.780 ODE -1.715   (32s)
+[ 59/105] width  256 depth 3  seed 1   params  141058   excess 0.00088   log p0 SDE -1.775 ODE -1.758   (32s)
+[ 60/105] width  256 depth 3  seed 2   params  141058   excess 0.00088   log p0 SDE -1.762 ODE -1.721   (30s)
+[ 61/105] width  512 depth 3  seed 0   params  544258   excess 0.00095   log p0 SDE -1.785 ODE -1.699   (36s)
+[ 62/105] width  512 depth 3  seed 1   params  544258   excess 0.00071   log p0 SDE -1.767 ODE -1.715   (37s)
+[ 63/105] width  512 depth 3  seed 2   params  544258   excess 0.00082   log p0 SDE -1.767 ODE -1.667   (34s)
+[ 64/105] width    8 depth 4  seed 0   params     514   excess 0.04318   log p0 SDE -3.370 ODE -54.846   (34s)
+[ 65/105] width    8 depth 4  seed 1   params     514   excess 0.06660   log p0 SDE -4.487 ODE -8.112   (34s)
+[ 66/105] width    8 depth 4  seed 2   params     514   excess 0.05797   log p0 SDE -4.007 ODE -10.190   (34s)
+[ 67/105] width   16 depth 4  seed 0   params    1410   excess 0.02341   log p0 SDE -2.637 ODE -2.842   (36s)
+[ 68/105] width   16 depth 4  seed 1   params    1410   excess 0.01603   log p0 SDE -2.192 ODE -2.193   (35s)
+[ 69/105] width   16 depth 4  seed 2   params    1410   excess 0.02172   log p0 SDE -2.419 ODE -2.417   (35s)
+[ 70/105] width   32 depth 4  seed 0   params    4354   excess 0.00585   log p0 SDE -1.925 ODE -1.947   (37s)
+[ 71/105] width   32 depth 4  seed 1   params    4354   excess 0.00567   log p0 SDE -1.861 ODE -1.869   (33s)
+[ 72/105] width   32 depth 4  seed 2   params    4354   excess 0.00482   log p0 SDE -1.874 ODE -1.873   (34s)
+[ 73/105] width   64 depth 4  seed 0   params   14850   excess 0.00164   log p0 SDE -1.788 ODE -1.758   (32s)
+[ 74/105] width   64 depth 4  seed 1   params   14850   excess 0.00154   log p0 SDE -1.776 ODE -1.756   (33s)
+[ 75/105] width   64 depth 4  seed 2   params   14850   excess 0.00180   log p0 SDE -1.781 ODE -1.743   (34s)
+[ 76/105] width  128 depth 4  seed 0   params   54274   excess 0.00121   log p0 SDE -1.756 ODE -1.706   (35s)
+[ 77/105] width  128 depth 4  seed 1   params   54274   excess 0.00096   log p0 SDE -1.766 ODE -1.706   (34s)
+[ 78/105] width  128 depth 4  seed 2   params   54274   excess 0.00089   log p0 SDE -1.759 ODE -1.716   (34s)
+[ 79/105] width  256 depth 4  seed 0   params  206850   excess 0.00092   log p0 SDE -1.765 ODE -1.706   (32s)
+[ 80/105] width  256 depth 4  seed 1   params  206850   excess 0.00076   log p0 SDE -1.759 ODE -1.717   (35s)
+[ 81/105] width  256 depth 4  seed 2   params  206850   excess 0.00076   log p0 SDE -1.767 ODE -1.723   (36s)
+[ 82/105] width  512 depth 4  seed 0   params  806914   excess 0.00087   log p0 SDE -1.768 ODE -1.707   (49s)
+[ 83/105] width  512 depth 4  seed 1   params  806914   excess 0.00069   log p0 SDE -1.744 ODE -1.704   (47s)
+[ 84/105] width  512 depth 4  seed 2   params  806914   excess 0.00077   log p0 SDE -1.757 ODE -1.670   (54s)
+[ 85/105] width    8 depth 6  seed 0   params     658   excess 0.07993   log p0 SDE -4.999 ODE -5.190   (41s)
+[ 86/105] width    8 depth 6  seed 1   params     658   excess 0.06418   log p0 SDE -4.321 ODE -39.012   (42s)
+[ 87/105] width    8 depth 6  seed 2   params     658   excess 0.05320   log p0 SDE -3.556 ODE -6.738   (45s)
+[ 88/105] width   16 depth 6  seed 0   params    1954   excess 0.02601   log p0 SDE -2.627 ODE -3.088   (42s)
+[ 89/105] width   16 depth 6  seed 1   params    1954   excess 0.02034   log p0 SDE -2.421 ODE -2.675   (38s)
+[ 90/105] width   16 depth 6  seed 2   params    1954   excess 0.02075   log p0 SDE -2.363 ODE -2.744   (46s)
+[ 91/105] width   32 depth 6  seed 0   params    6466   excess 0.00601   log p0 SDE -1.881 ODE -1.930   (48s)
+[ 92/105] width   32 depth 6  seed 1   params    6466   excess 0.00438   log p0 SDE -1.816 ODE -1.790   (45s)
+[ 93/105] width   32 depth 6  seed 2   params    6466   excess 0.00373   log p0 SDE -1.845 ODE -1.795   (45s)
+[ 94/105] width   64 depth 6  seed 0   params   23170   excess 0.00167   log p0 SDE -1.769 ODE -1.720   (42s)
+[ 95/105] width   64 depth 6  seed 1   params   23170   excess 0.00160   log p0 SDE -1.798 ODE -1.744   (44s)
+[ 96/105] width   64 depth 6  seed 2   params   23170   excess 0.00136   log p0 SDE -1.771 ODE -1.742   (45s)
+[ 97/105] width  128 depth 6  seed 0   params   87298   excess 0.00107   log p0 SDE -1.761 ODE -1.715   (71s)
+[ 98/105] width  128 depth 6  seed 1   params   87298   excess 0.00090   log p0 SDE -1.762 ODE -1.705   (48s)
+[ 99/105] width  128 depth 6  seed 2   params   87298   excess 0.00091   log p0 SDE -1.769 ODE -1.728   (51s)
+[100/105] width  256 depth 6  seed 0   params  338434   excess 0.00090   log p0 SDE -1.764 ODE -1.713   (43s)
+[101/105] width  256 depth 6  seed 1   params  338434   excess 0.00075   log p0 SDE -1.763 ODE -1.706   (83s)
+[102/105] width  256 depth 6  seed 2   params  338434   excess 0.00077   log p0 SDE -1.757 ODE -1.728   (131s)
+[103/105] width  512 depth 6  seed 0   params 1332226   excess 0.00081   log p0 SDE -1.769 ODE -1.724   (129s)
+[104/105] width  512 depth 6  seed 1   params 1332226   excess 0.00062   log p0 SDE -1.760 ODE -1.710   (116s)
+[105/105] width  512 depth 6  seed 2   params 1332226   excess 0.00066   log p0 SDE -1.749 ODE -1.695   (57s)
+Exact-score samplers (same x_T): SDE log p0 -1.733, near 98.8%;  ODE log p0 -1.702, near 98.7%
+Solved = for SDE and ODE: log p0 gap <= 0.05 nats and near-blob gap <= 1% (means over seeds)
+
+width depth  params            excess       dlogp SDE       dlogp ODE  near SDE near ODE  other ODE  rel t<.05 rel t>=.05  solved
+    8     1     298  0.13395+-0.00727   8.238+-0.770  10.867+-2.800    37.2%    34.5%       9.3%     2.9225     0.3462  
+   16     1     594  0.07387+-0.01835   3.506+-0.942   4.249+-2.018    62.5%    58.8%      11.2%     3.1350     0.1921  
+   32     1    1186  0.05101+-0.00922   2.263+-0.350   2.728+-0.490    71.8%    68.5%       6.4%     2.9164     0.1346  
+   64     1    2370  0.04143+-0.00617   1.874+-0.273   2.270+-0.456    76.0%    72.4%       3.7%     2.8391     0.1117  
+  128     1    4738  0.03214+-0.00287   1.534+-0.096   1.755+-0.056    79.7%    77.1%       3.4%     2.0416     0.0898  
+  256     1    9474  0.02478+-0.00380   1.247+-0.182   1.373+-0.291    83.2%    80.7%       2.9%     1.3924     0.0714  
+  512     1   18946  0.01698+-0.00097   0.927+-0.043   1.003+-0.027    86.9%    84.8%       2.3%     0.9269     0.0502  
+
+    8     2     370  0.06994+-0.00252   2.839+-0.376   8.705+-3.321    66.5%    63.6%      13.6%     5.3419     0.1828  
+   16     2     866  0.03038+-0.00665   1.149+-0.268   1.299+-0.334    84.0%    82.1%       8.3%     5.2481     0.0805  
+   32     2    2242  0.01583+-0.00326   0.660+-0.160   0.726+-0.130    89.9%    88.0%       5.7%     3.0784     0.0425  
+   64     2    6530  0.00527+-0.00092   0.214+-0.042   0.225+-0.067    95.5%    94.4%       3.6%     1.5705     0.0127  
+  128     2   21250  0.00212+-0.00024   0.084+-0.015   0.070+-0.008    97.0%    96.6%       2.0%     0.9783     0.0044  
+  256     2   75266  0.00157+-0.00016   0.092+-0.022   0.092+-0.034    97.0%    96.2%       1.7%     0.5034     0.0036  
+  512     2  281602  0.00116+-0.00008   0.075+-0.009   0.071+-0.015    97.2%    96.6%       1.7%     0.3276     0.0025  
+
+    8     3     442  0.05897+-0.00862   2.162+-0.187   8.302+-9.229    72.0%    70.1%      11.5%     5.8571     0.1521  
+   16     3    1138  0.03268+-0.00118   1.247+-0.051   1.486+-0.087    82.6%    79.9%       5.5%     4.8904     0.0881  
+   32     3    3298  0.00787+-0.00179   0.223+-0.108   0.248+-0.059    95.2%    93.7%       4.4%     3.2695     0.0179  
+   64     3   10690  0.00234+-0.00013   0.076+-0.014   0.091+-0.025    97.2%    96.1%       2.4%     1.0697     0.0048  
+  128     3   37762  0.00112+-0.00013   0.038+-0.012   0.012+-0.003    97.8%    97.8%       2.2%     0.5501     0.0020  yes
+  256     3  141058  0.00092+-0.00007   0.039+-0.009   0.030+-0.023    97.9%    97.8%       2.1%     0.4121     0.0017  yes
+  512     3  544258  0.00083+-0.00012   0.040+-0.010  -0.008+-0.024    98.0%    98.2%       2.0%     0.2620     0.0015  yes
+
+    8     4     514  0.05592+-0.01184   2.222+-0.560  22.681+-26.403    71.8%    69.9%       8.2%     5.4876     0.1495  
+   16     4    1410  0.02039+-0.00386   0.683+-0.223   0.782+-0.330    89.8%    88.7%       7.5%     4.6004     0.0523  
+   32     4    4354  0.00545+-0.00055   0.154+-0.034   0.195+-0.044    96.1%    94.6%       4.6%     1.8859     0.0117  
+   64     4   14850  0.00166+-0.00013   0.048+-0.006   0.050+-0.008    97.7%    97.0%       2.4%     0.7469     0.0030  
+  128     4   54274  0.00102+-0.00017   0.027+-0.005   0.007+-0.006    98.2%    98.0%       2.1%     0.3337     0.0018  yes
+  256     4  206850  0.00081+-0.00009   0.030+-0.004   0.013+-0.009    98.0%    98.1%       2.3%     0.2752     0.0015  yes
+  512     4  806914  0.00078+-0.00009   0.023+-0.012  -0.008+-0.021    98.2%    98.4%       2.1%     0.3419     0.0015  yes
+
+    8     6     658  0.06577+-0.01344   2.559+-0.722  15.278+-19.096    70.3%    70.5%      16.0%     4.8061     0.1735  
+   16     6    1954  0.02237+-0.00316   0.737+-0.139   1.134+-0.222    88.8%    84.6%      10.5%     4.6292     0.0563  
+   32     6    6466  0.00471+-0.00117   0.114+-0.033   0.137+-0.079    96.5%    95.2%       4.3%     1.1533     0.0099  
+   64     6   23170  0.00154+-0.00016   0.046+-0.016   0.034+-0.013    97.7%    97.4%       3.1%     0.5780     0.0027  
+  128     6   87298  0.00096+-0.00010   0.031+-0.004   0.014+-0.011    98.0%    98.1%       2.4%     0.2785     0.0017  yes
+  256     6  338434  0.00081+-0.00008   0.028+-0.004   0.014+-0.012    98.1%    98.1%       2.2%     0.2428     0.0015  yes
+  512     6 1332226  0.00070+-0.00010   0.026+-0.010   0.008+-0.015    98.2%    98.4%       2.3%     0.1743     0.0014  yes
+
+Smallest solved width per depth:
+  depth 1: none in the grid
+  depth 2: none in the grid
+  depth 3: width 128
+  depth 4: width 128
+  depth 6: width 128
+Fewest parameters among solved: width 128, depth 3 (37762 parameters)
+
+excess    = E||eps_theta - eps*||^2, training t ~ U[t_min, T] (mean+-std over seeds)
+dlogp     = mean log p0 of exact-score samples minus that of learned samples (>0: learned worse)
+near      = near-blob share of the learned samples
+other ODE = share of learned/exact ODE twins (same x_T) that end at different blobs
+rel       = relative score error E||s_theta - s||^2 / E||s||^2 averaged over log-spaced t

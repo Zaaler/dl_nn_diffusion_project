@@ -1,1 +1,13 @@
-__pycache__*
+__pycache__/
+.venv/
+
+# Smoke-test output of `python capacity_study.py --quick`
+plots/capacity_quick/
+
+# LaTeX build files
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+!logs/*.log
+*.synctex.gz

@@ -3,7 +3,7 @@ distributions.py -- the data and the forward (noising) process for the project.
 
 What lives here:
     1. build_mixture, sample_data      -- the 2D Gaussian-mixture target p_0
-    2. beta, integrated_beta, a, sigma -- the linear VP noise schedule
+    2. beta, integrated_beta, a, sigma -- the VP noise schedule (SCHEDULE_KINDS)
     3. forward_sample, sample_time     -- noise x0 to time t; draw training times
     4. schedule_on_grid, ...           -- data products for the plots
     5. create_distribution,            -- the two functions other scripts import

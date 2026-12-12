@@ -24,19 +24,24 @@ What is measured (compare_run):
     4. Decode maps. Learned vs exact noise-to-blob map; the probability under
        N(0, I) that a start decodes to a different blob, and that it is a stray
        (ends far from every blob) in one map but not the other.
-    2b. Score error map. ||s_theta - s|| (learned minus analytical score) on the
-       same grid, one colour scale per t (the score error is the noise error
-       divided by sigma_t, so it is far larger at small t).
     5. Loss split. Over the training distribution t ~ U[t_min, T]: the floor (loss
        of eps*, the lowest any network can reach) and the excess E||eps_theta - eps*||^2.
+    6. Score error map. Top row: the noised distribution p_t; bottom row:
+       ||s_theta - s|| (learned minus analytical score) on the same grid, one colour
+       scale per t (the score error is the noise error divided by sigma_t, so it is
+       far larger at small t). Columns run from noise to data. 5b: the same with
+       samples from p_t (coloured by blob) in the top row instead of the density.
+       5c: 5b with one log colour scale shared by all panels.
 
 Outputs in plots/<run>/exact/:
     1_error_over_time.png, 2_error_map.png, 3_samples.png, 4_decode_maps.png,
-    5_score_error_map.png, comparison.pt (all metrics and curves). compare_runs also writes a table.
+    5_score_error_map.png, 5b_score_error_map_points.png,
+    5c_score_error_map_shared_scale.png, comparison.pt (all metrics and curves).
+    compare_runs also writes a table.
 
     python compare_exact.py                        # default run list (RUNS)
     python compare_exact.py activation/relu_seed0  # only these runs
-    python compare_exact.py --score-map [runs...]  # only 5_score_error_map.png (fast)
+    python compare_exact.py --score-map [runs...]  # only the score error maps (fast)
 """
 
 import math
@@ -50,14 +55,14 @@ import matplotlib.pyplot as plt
 import torch
 
 from analytical import exact_score, marginal_pdf
-from distributions import build_mixture, sample_data, forward_sample, sample_time, sigma
+from distributions import a, build_mixture, sample_data, forward_sample, sample_time, sigma
 from diffusion_policy import (
     NoisePredictor, eps_to_score, reverse_sde_sample,
     probability_flow_sample, decode_map, sample_quality,
 )
 from helper_plotting import (
     plot_exact_error_over_time, plot_exact_error_map, plot_exact_samples,
-    plot_exact_decode_maps,
+    plot_exact_decode_maps, plot_score_error_with_density,
 )
 
 # Baseline config (ReLU, 10k steps), its 30k-step version, and the best learning rate.
@@ -230,11 +235,36 @@ def sample_comparison(learned_s, exact_s, mixture, schedule, *, t_min, n_steps, 
 ERROR_TIMES = (0.01, 0.05, 0.2, 0.6)
 
 
-def plot_score_error(learned_s, exact_s, mixture, schedule, save_path, times=ERROR_TIMES):
-    """Heat map of ||s_theta - s||, the learned minus the analytical score."""
+def plot_score_error(learned_s, exact_s, mixture, schedule, save_path, times=ERROR_TIMES,
+                     points_path=None, shared_path=None, n_points=3000, seed=0):
+    """
+    Heat map of ||s_theta - s||, the learned minus the analytical score, under the
+    noised distribution p_t at each t. Columns run from noise to data (largest t first).
+    save_path shows p_t as a density; points_path (if given) the same figure with
+    samples from p_t instead: x_t = a_t x0 + sigma_t eps, one x0 and one eps per point
+    shared by all t (each panel is an exact sample from p_t, and points can be
+    followed across panels). Points are coloured by the angle of their clean x0.
+    shared_path (needs points_path): the points figure with one log colour scale for
+    all panels, so the error sizes can be compared across t.
+    """
+    times = sorted(times, reverse=True)
     smap = error_map(learned_s, exact_s, mixture, schedule, times)
-    plot_exact_error_map(smap, mixture[1], save_path=save_path, per_panel=True,
-                         label='||s_θ − s||', title='Learned vs analytical score')
+    sigmas = [float(sigma(torch.tensor(float(t)), **schedule)) for t in times]
+    plot_score_error_with_density(smap, mixture[1], sigmas, save_path=save_path)
+    if points_path is not None:
+        weights, means, covs = mixture
+        g = torch.Generator().manual_seed(seed)
+        x0 = sample_data(len(weights), weights, means, covs, n_points, generator=g)
+        eps = torch.randn(n_points, 2, generator=g)
+        xt = []
+        for t in times:
+            tt = torch.tensor(float(t))
+            xt.append(a(tt, **schedule) * x0 + sigma(tt, **schedule) * eps)
+        pts = {"xt": xt, "angle": torch.atan2(x0[:, 1], x0[:, 0])}
+        plot_score_error_with_density(smap, means, sigmas, save_path=points_path, points=pts)
+        if shared_path is not None:
+            plot_score_error_with_density(smap, means, sigmas, save_path=shared_path, points=pts,
+                                          shared_scale=True)
     return smap
 
 
@@ -249,9 +279,12 @@ def score_map_run(run_name, save_dir="plots"):
     os.makedirs(out_dir, exist_ok=True)
     _, _, learned_s, exact_s = make_predictors(model, mixture, schedule)
     path = os.path.join(out_dir, "5_score_error_map.png")
-    plot_score_error(learned_s, exact_s, mixture, schedule, path)
+    points_path = os.path.join(out_dir, "5b_score_error_map_points.png")
+    shared_path = os.path.join(out_dir, "5c_score_error_map_shared_scale.png")
+    plot_score_error(learned_s, exact_s, mixture, schedule, path, points_path=points_path,
+                     shared_path=shared_path)
     plt.close("all")
-    print(f"wrote {path}")
+    print(f"wrote {path}, {points_path}, {shared_path}")
 
 
 def compare_run(run_name, save_dir="plots", map_grid=200, error_times=ERROR_TIMES):
@@ -278,7 +311,8 @@ def compare_run(run_name, save_dir="plots", map_grid=200, error_times=ERROR_TIME
     emap = error_map(learned_eps, exact_eps, mixture, schedule, error_times)
     plot_exact_error_map(emap, means, save_path=out("2_error_map.png"))
     plot_score_error(learned_s, exact_s, mixture, schedule, out("5_score_error_map.png"),
-                     times=error_times)
+                     times=error_times, points_path=out("5b_score_error_map_points.png"),
+                     shared_path=out("5c_score_error_map_shared_scale.png"))
 
     samples, data, smetrics = sample_comparison(
         learned_s, exact_s, mixture, schedule, t_min=cfg["t_min"],
@@ -393,7 +427,7 @@ if __name__ == "__main__":
     # python compare_exact.py          -> the RUNS list, table in plots/exact_comparison.txt
     # python compare_exact.py --all    -> every saved run, plots/exact_comparison_all.txt
     # python compare_exact.py a b ...  -> these runs, printed only
-    # python compare_exact.py --score-map [runs]  -> only 5_score_error_map.png (default: RUNS)
+    # python compare_exact.py --score-map [runs]  -> only the score error maps (default: RUNS)
     args = sys.argv[1:]
     if args and args[0] == "--score-map":
         for name in args[1:] or RUNS:

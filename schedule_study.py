@@ -45,7 +45,7 @@ import torch
 
 from analytical import exact_score, marginal_pdf
 from distributions import (
-    SCHEDULE_KINDS, create_distribution, sample_data, forward_sample, sample_time,
+    SCHEDULE_KINDS, create_distribution, sample_data, forward_sample,
     integrated_beta, sigma, beta,
 )
 from diffusion_policy import (
